@@ -51,8 +51,6 @@ jobs:
         include:
           - arch: arm64
             suffix: ""
-          - arch: x86_64
-            suffix: "-x86_64"
     concurrency:
       group: release-macos-${{ inputs.concurrency_ref }}-${{ matrix.arch }}
       cancel-in-progress: true
