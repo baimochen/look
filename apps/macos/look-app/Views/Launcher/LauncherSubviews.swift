@@ -20,6 +20,8 @@ struct SearchInputBar: View {
     let onSubmit: () -> Void
     let onExitCommandMode: () -> Void
 
+    @State private var hasMarkedText = false
+
     private enum Layout {
         /// Matches where `NSTextField` starts drawing its own text, so the
         /// placeholder does not shift sideways as soon as you type.
@@ -118,6 +120,7 @@ struct SearchInputBar: View {
                 // Only the assistant composes prose; a search query with a line
                 // break in it means nothing to the matcher.
                 allowsMultiline: isAIMode,
+                onMarkedTextChange: { hasMarkedText = $0 },
                 onSubmit: onSubmit
             )
             // The field's own placeholder is empty, so it would otherwise
@@ -126,7 +129,7 @@ struct SearchInputBar: View {
             .accessibilityLabel(placeholderText.isEmpty ? "搜索" : placeholderText)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .leading) {
-                if text.isEmpty {
+                if text.isEmpty && !hasMarkedText {
                     Text(placeholderText)
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize)))
                         .foregroundStyle(themeStore.placeholderTextColor())

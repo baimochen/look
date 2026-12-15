@@ -134,7 +134,7 @@ impl Default for RuntimeConfig {
                 .collect(),
             ignored_file_patterns: Vec::new(),
             lazy_indexing_enabled: LAZY_INDEXING_ENABLED,
-            localized_app_names: false,
+            localized_app_names: true,
             launcher_hotkey: LauncherHotkey::default(),
             search_aliases: default_search_aliases(),
             tools: Tools::default(),
@@ -634,7 +634,7 @@ super_actions_enabled=false\n\
 # Localized app and System Settings names. macOS 15.4+ only. Slows the first\n\
 # index pass (~3ms -> ~35ms on a 134-app machine) and caches bundle metadata\n\
 # for the process lifetime.\n\
-localized_app_names=false\n\
+localized_app_names=true\n\
 skip_dir_names=node_modules,target,build,dist,library,applications,old firefox data,deriveddata,pods,vendor,out,coverage,tmp,cache,venv\n\
 \n\
 # Clipboard history size (10-100). Out-of-range values fall back to 10.\n\
@@ -657,7 +657,7 @@ translate_languages=vi,en,ja\n\
 hints_enabled=true\n\
 \n\
 # Search bar placeholder. Empty shows none.\n\
-search_placeholder=Type whatever you want\n\
+search_placeholder=\n\
 \n\
 # Search engine for Cmd+Enter / Ctrl+Enter and web suggestion rows: google,\n\
 # duckduckgo, bing, or an http(s) URL with %s. Anything else is\n\
@@ -1539,7 +1539,7 @@ mod tests {
     ];
 
     #[test]
-    fn localized_app_names_defaults_to_false_and_loads_from_config() {
+    fn localized_app_names_defaults_to_true_and_loads_from_config() {
         let tmp = std::env::temp_dir().join(format!(
             "look-config-test-localized-app-names-{}-{}",
             std::process::id(),
@@ -1549,14 +1549,14 @@ mod tests {
                 .as_nanos()
         ));
 
-        std::fs::write(&tmp, "localized_app_names=true\n").expect("write temporary config");
+        std::fs::write(&tmp, "localized_app_names=false\n").expect("write temporary config");
 
         let mut config = RuntimeConfig::default();
-        assert!(!config.localized_app_names);
+        assert!(config.localized_app_names);
 
         config.apply_from_file(&tmp);
-        assert!(config.localized_app_names);
-        assert!(default_config_contents().contains("localized_app_names=false"));
+        assert!(!config.localized_app_names);
+        assert!(default_config_contents().contains("localized_app_names=true"));
 
         let _ = std::fs::remove_file(&tmp);
     }

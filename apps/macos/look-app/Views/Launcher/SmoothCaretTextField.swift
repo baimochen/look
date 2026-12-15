@@ -25,6 +25,7 @@ struct SmoothCaretTextField: NSViewRepresentable {
     /// Takes focus as soon as the field is in a window, for inputs that replace
     /// the search bar (command mode) and so must not wait on focus retries.
     var focusesOnAppear: Bool = false
+    var onMarkedTextChange: ((Bool) -> Void)? = nil
     var onSubmit: () -> Void
 
     private var font: NSFont { themeStore.uiNSFont(size: fontSize) }
@@ -35,6 +36,7 @@ struct SmoothCaretTextField: NSViewRepresentable {
     func makeNSView(context: Context) -> CaretTextField {
         let field = CaretTextField()
         field.focusesOnAppear = focusesOnAppear
+        field.onMarkedTextChange = onMarkedTextChange
         field.delegate = context.coordinator
         field.isBordered = false
         field.drawsBackground = false
@@ -110,6 +112,7 @@ struct SmoothCaretTextField: NSViewRepresentable {
         field.textColor = textColor
         field.caretColor = caretColor
         field.caretGlides = !context.environment.reducesMotion
+        field.onMarkedTextChange = onMarkedTextChange
         applyPlaceholder(to: field)
 
         // Bridge focus INTO first responder only. `currentEditor() != nil` is a
@@ -203,6 +206,7 @@ final class CaretTextField: NSTextField {
     }
     var caretGlides = true
     var focusesOnAppear = false
+    var onMarkedTextChange: ((Bool) -> Void)?
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
@@ -264,17 +268,24 @@ final class CaretTextField: NSTextField {
 
     override func textDidChange(_ notification: Notification) {
         super.textDidChange(notification)
+        notifyMarkedTextState()
         registerTyping()
         refreshCaretSettling()
     }
 
     override func textDidEndEditing(_ notification: Notification) {
         super.textDidEndEditing(notification)
+        onMarkedTextChange?(false)
         restoreNativeCaret()
         stopObservingSelection()
         blinkResumeTimer?.invalidate()
         caretLayer.removeAnimation(forKey: Self.blinkKey)
         caretLayer.opacity = 0
+    }
+
+    private func notifyMarkedTextState() {
+        let hasMarked = (currentEditor() as? NSTextView)?.hasMarkedText() ?? false
+        onMarkedTextChange?(hasMarked)
     }
 
     // MARK: - Native caret suppression
@@ -477,6 +488,7 @@ final class CaretTextField: NSTextField {
             // Delivered on `queue: .main`, so the caret can move without a hop
             // that would land it a frame behind the selection.
             MainActor.assumeIsolated {
+                self?.notifyMarkedTextState()
                 self?.refreshCaret(animated: true)
             }
         }

@@ -1099,7 +1099,7 @@ final class ThemeStore: ObservableObject {
         hints_enabled=true
 
         # Search bar placeholder. Empty shows none.
-        search_placeholder=Type whatever you want
+        search_placeholder=
 
         # Search aliases (apps + System Settings). Format: alias_<keyword>=Term1|Term2|Term3
         alias_note=Notion|Obsidian|Notes|Apple Notes|Bear|Logseq
