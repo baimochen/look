@@ -1,3 +1,0 @@
-version=0.7.6-zh
-artifact=Look-0.7.6-zh-macOS.zip
-sha256=97f8d4df1a792340c30f486619ecd313316da259d4293b182bd89900caba4cd9
