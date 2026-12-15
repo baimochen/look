@@ -573,10 +573,10 @@ enum AppConstants {
 
         /// The header's height: the field and the 48pt strip are both shorter,
         /// so the bar no longer changes height with the strip on or off.
-        static let topRowMinHeight: CGFloat = 54
+        static let topRowMinHeight: CGFloat = 66
 
         enum RunningAppsStrip {
-            static let iconSize: CGFloat = 30
+            static let iconSize: CGFloat = 34
             static let horizontalPadding: CGFloat = 6
             static let verticalPadding: CGFloat = 10
             static let itemGap: CGFloat = 8

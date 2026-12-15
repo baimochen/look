@@ -28,7 +28,12 @@ struct SearchInputBar: View {
         static let placeholderLeadingInset: CGFloat = 2
         static let snowman = "☃️"
         /// A touch larger than the glass it replaces, so the emoji's detail reads.
-        static let snowmanFontSize: CGFloat = 17
+        static let snowmanFontSize: CGFloat = 20
+        static let inputFontScale: CGFloat = 1.2
+    }
+
+    private var inputFontSize: CGFloat {
+        CGFloat(themeStore.settings.fontSize) * Layout.inputFontScale
     }
 
     /// Plain search with the decorations on: the other icons say
@@ -83,7 +88,7 @@ struct SearchInputBar: View {
     @Environment(\.reducesMotion) private var reducesMotion
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             if showsSnowman {
                 snowman
             } else {
@@ -92,6 +97,7 @@ struct SearchInputBar: View {
                         ? "chevron.right"
                         : (isCommandMode ? "terminal" : (isAIMode ? "sparkles" : "magnifyingglass"))
                 )
+                .font(.system(size: inputFontSize * themeStore.uiScale * 1.05, weight: .medium))
                 .foregroundStyle(
                     isCommandMode || isAIMode || breadcrumb != nil
                         ? themeStore.accentColor() : themeStore.secondaryTextColor()
@@ -117,6 +123,7 @@ struct SearchInputBar: View {
                 placeholder: "",
                 isFocused: isQueryFocused,
                 themeStore: themeStore,
+                fontSize: inputFontSize,
                 // Only the assistant composes prose; a search query with a line
                 // break in it means nothing to the matcher.
                 allowsMultiline: isAIMode,
@@ -131,7 +138,7 @@ struct SearchInputBar: View {
             .overlay(alignment: .leading) {
                 if text.isEmpty && !hasMarkedText {
                     Text(placeholderText)
-                        .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize)))
+                        .font(themeStore.uiFont(size: inputFontSize))
                         .foregroundStyle(themeStore.placeholderTextColor())
                         .lineLimit(1)
                         .padding(.leading, Layout.placeholderLeadingInset)
@@ -173,8 +180,8 @@ struct SearchInputBar: View {
                     .foregroundStyle(themeStore.secondaryTextColor())
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
         .background {
             if showsBackground {
                 RoundedRectangle(cornerRadius: themeStore.barRadius, style: .continuous)

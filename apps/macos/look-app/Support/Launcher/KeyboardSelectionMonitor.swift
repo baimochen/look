@@ -411,6 +411,14 @@ final class KeyboardSelectionMonitor {
                 return event
             }
 
+            // Let active IME composition (e.g. Chinese Pinyin candidate selection)
+            // own Esc / Tab / Arrow / Return keys until committed or cancelled.
+            if let textView = NSApp.keyWindow?.firstResponder as? NSTextView,
+                textView.hasMarkedText()
+            {
+                return event
+            }
+
             if event.keyCode == KeyCode.escape {
                 // A pending launchpad Restart / Shut Down confirm swallows Escape
                 // to dismiss the prompt rather than hiding the launcher.

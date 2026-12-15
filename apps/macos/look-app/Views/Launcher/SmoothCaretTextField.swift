@@ -99,7 +99,11 @@ struct SmoothCaretTextField: NSViewRepresentable {
             }
         }
 
-        if field.stringValue != text {
+        let editor = field.currentEditor() as? NSTextView
+        let isComposing = editor?.hasMarkedText() == true
+        let textChangedExternally = text != context.coordinator.lastSyncedText
+        if (!isComposing || textChangedExternally) && field.stringValue != text {
+            context.coordinator.lastSyncedText = text
             field.stringValue = text
             // A programmatic set (recall, clear) otherwise drops the caret to the
             // start; move it to the end so the recalled text is editable at once.
@@ -107,6 +111,8 @@ struct SmoothCaretTextField: NSViewRepresentable {
             // Settling: a recalled prompt can be several lines, and the field
             // has not grown to fit them at this point.
             field.refreshCaretSettling()
+        } else if !isComposing {
+            context.coordinator.lastSyncedText = text
         }
         field.font = font
         field.textColor = textColor
@@ -145,11 +151,16 @@ struct SmoothCaretTextField: NSViewRepresentable {
         /// The line mode currently applied to the field, so a mode flip is
         /// detected once rather than re-applied on every SwiftUI update.
         var appliedMultiline = false
+        var lastSyncedText: String
 
-        init(_ parent: SmoothCaretTextField) { self.parent = parent }
+        init(_ parent: SmoothCaretTextField) {
+            self.parent = parent
+            self.lastSyncedText = parent.text
+        }
 
         func controlTextDidChange(_ obj: Notification) {
             guard let field = obj.object as? CaretTextField else { return }
+            lastSyncedText = field.stringValue
             parent.text = field.stringValue
         }
 
@@ -162,6 +173,9 @@ struct SmoothCaretTextField: NSViewRepresentable {
         }
 
         func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+            if textView.hasMarkedText() {
+                return false
+            }
             let isReturn = selector == #selector(NSResponder.insertNewline(_:))
             let isSoftReturn = selector == #selector(NSResponder.insertNewlineIgnoringFieldEditor(_:))
             guard isReturn || isSoftReturn else { return false }
@@ -180,6 +194,7 @@ struct SmoothCaretTextField: NSViewRepresentable {
                 // what the submit path reads: set it here so a send that lands
                 // in the same runloop turn cannot miss the newline.
                 parent.text = textView.string
+                lastSyncedText = textView.string
                 // Past the height cap the box stops growing, so the new line
                 // has to be brought into view rather than left below the edge.
                 textView.scrollRangeToVisible(textView.selectedRange())
@@ -230,6 +245,7 @@ final class CaretTextField: NSTextField {
     /// text fields in the same window).
     private weak var suppressedEditor: NSTextView?
     private var savedInsertionPointColor: NSColor?
+    private var lastReportedMarkedText = false
 
     private static let glideTiming: CAMediaTimingFunction = {
         let c = Motion.houseCurveControlPoints
@@ -275,7 +291,10 @@ final class CaretTextField: NSTextField {
 
     override func textDidEndEditing(_ notification: Notification) {
         super.textDidEndEditing(notification)
-        onMarkedTextChange?(false)
+        if lastReportedMarkedText {
+            lastReportedMarkedText = false
+            onMarkedTextChange?(false)
+        }
         restoreNativeCaret()
         stopObservingSelection()
         blinkResumeTimer?.invalidate()
@@ -285,6 +304,8 @@ final class CaretTextField: NSTextField {
 
     private func notifyMarkedTextState() {
         let hasMarked = (currentEditor() as? NSTextView)?.hasMarkedText() ?? false
+        guard hasMarked != lastReportedMarkedText else { return }
+        lastReportedMarkedText = hasMarked
         onMarkedTextChange?(hasMarked)
     }
 

@@ -75,7 +75,8 @@ extension LauncherView {
                         window.makeFirstResponder(field)
                     }
                     if let editor = field.currentEditor() {
-                        if field.stringValue == queryToSelectOnFocus {
+                        let isComposing = (editor as? NSTextView)?.hasMarkedText() ?? false
+                        if !isComposing, !field.stringValue.isEmpty, field.stringValue == queryToSelectOnFocus {
                             editor.selectAll(nil)
                         }
                         queryToSelectOnFocus = nil
