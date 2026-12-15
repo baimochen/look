@@ -71,7 +71,7 @@ enum AppConstants {
 
     enum Launcher {
         /// Search field placeholder shown in command mode when no command is active.
-        static let commandModePlaceholder = "Choose a command with Tab"
+        static let commandModePlaceholder = "按 Tab 选择命令"
 
         /// Width of the web-suggestion column shown to the right of the AI answer
         /// card in the two-column knowledge-lookup layout.
@@ -222,27 +222,27 @@ enum AppConstants {
             static let all: [Entry] = [
                 Entry(
                     prefix: QueryPrefix.discovery, argHint: "",
-                    description: "Browse all prefixes", listedInMenu: false),
-                Entry(prefix: QueryPrefix.apps, argHint: "word", description: "Apps only"),
-                Entry(prefix: QueryPrefix.files, argHint: "word", description: "Files only"),
-                Entry(prefix: QueryPrefix.folders, argHint: "word", description: "Folders only"),
+                    description: "浏览所有搜索前缀", listedInMenu: false),
+                Entry(prefix: QueryPrefix.apps, argHint: "关键词", description: "仅搜索应用"),
+                Entry(prefix: QueryPrefix.files, argHint: "关键词", description: "仅搜索文件"),
+                Entry(prefix: QueryPrefix.folders, argHint: "关键词", description: "仅搜索文件夹"),
                 Entry(
-                    prefix: QueryPrefix.recent, argHint: "word",
-                    description: "Recent files/folders, newest first (optional filter)"),
-                Entry(prefix: QueryPrefix.regex, argHint: "pattern", description: "Regex search"),
+                    prefix: QueryPrefix.recent, argHint: "关键词",
+                    description: "最近使用的文件/文件夹（按时间倒序，可选过滤）"),
+                Entry(prefix: QueryPrefix.regex, argHint: "正则", description: "正则表达式搜索"),
                 Entry(
-                    prefix: QueryPrefix.clipboard, argHint: "word",
-                    description: "Clipboard history search (recent text clips)"),
+                    prefix: QueryPrefix.clipboard, argHint: "关键词",
+                    description: "剪贴板历史搜索（最近文本记录）"),
                 Entry(
-                    prefix: QueryPrefix.clipboardImage, argHint: "word",
-                    description: "Copied images, newest first"),
-                Entry(prefix: QueryPrefix.translate, argHint: "word", description: "Web translate (VI/EN/JA)"),
+                    prefix: QueryPrefix.clipboardImage, argHint: "关键词",
+                    description: "已复制的图片（按时间倒序）"),
+                Entry(prefix: QueryPrefix.translate, argHint: "关键词", description: "网页翻译 (VI/EN/JA)"),
                 Entry(
-                    prefix: QueryPrefix.translateWord, argHint: "word",
-                    description: "Lookup panel with definitions"),
+                    prefix: QueryPrefix.translateWord, argHint: "单词",
+                    description: "词典查词与释义面板"),
                 Entry(
-                    prefix: QueryPrefix.process, argHint: "word",
-                    description: "Find & kill running processes"),
+                    prefix: QueryPrefix.process, argHint: "关键词",
+                    description: "查找并强制结束运行中的进程"),
             ]
 
             /// Recovers the query prefix encoded in a discovery-suggestion result
@@ -304,7 +304,7 @@ enum AppConstants {
 
         enum Calc {
             static let resultIDPrefix = "calc:"
-            static let enterToCopyHint = "Enter to copy"
+            static let enterToCopyHint = "按 Enter 复制"
             // SF Symbols has no calculator glyph; borrow the real app's icon
             // instead of an abstract stand-in.
             static let appIconPath = "/System/Applications/Calculator.app"
@@ -323,8 +323,8 @@ enum AppConstants {
             // Max previously-opened URLs suggested for the current query.
             static let recentLimit = 5
             // Row subtitles: the live-classified row vs a row from history.
-            static let openSubtitle = "Open in browser"
-            static let recentSubtitle = "Recently opened"
+            static let openSubtitle = "在浏览器中打开"
+            static let recentSubtitle = "最近打开"
 
             /// Encodes the resolved URL into a synthetic result id.
             static func resultID(url: String) -> String {
@@ -354,17 +354,17 @@ enum AppConstants {
             static var pinnedResultID: String {
                 "app:\(appPath.lowercased())"
             }
-            static let pinnedSubtitle = "Pinned system app"
+            static let pinnedSubtitle = "固定系统应用"
             static let pinnedScore = 999_999
             static let minPrefixMatchLength = 3
-            static let cannotRevealBanner = "Cannot reveal this target in Finder"
+            static let cannotRevealBanner = "无法在访达中显示此项目"
         }
 
         /// The Cmd+K action menu: everything you can do to the selected row,
         /// in one place, instead of scattered across Cmd+F / Cmd+C / Cmd+P.
         enum ActionMenu {
-            static let openHint = "⌘K / ⌃K actions"
-            static let moveHint = "⌘J / ⌘K or ⌃J / ⌃K move  •  ⏎ run"
+            static let openHint = "⌘K / ⌃K 操作"
+            static let moveHint = "⌘J / ⌘K 或 ⌃J / ⌃K 移动  •  ⏎ 执行"
             static let runHint = "↵"
             static let maxHeight: CGFloat = 240
             static let rowVerticalPadding: CGFloat = 7
@@ -381,9 +381,9 @@ enum AppConstants {
             static let editAction = "edit"
             static let terminalAction = "terminal"
             static let revealAction = "reveal"
-            static let launchFailedBanner = "Could not start"
+            static let launchFailedBanner = "无法启动"
             /// Shown when no `file_manager` is declared, which is the default.
-            static let systemFileManagerName = "Finder"
+            static let systemFileManagerName = "访达"
             static let bannerDuration: TimeInterval = 2.4
             /// Long enough for the terminal to have made its new window, so
             /// activating raises that one and not the window it already had.
@@ -409,9 +409,9 @@ enum AppConstants {
 
         enum QuickFolder {
             static let idPrefix = "quickfolder:"
-            static let pinnedSubtitle = "Pinned home folder"
+            static let pinnedSubtitle = "固定主目录文件夹"
             static let minPrefixMatchLength = 2
-            static let absoluteFolderSubtitle = "Pinned folder"
+            static let absoluteFolderSubtitle = "固定文件夹"
             static let entries: [QuickFolderDefinition] = [
                 QuickFolderDefinition(title: "Desktop", location: .home("Desktop")),
                 QuickFolderDefinition(title: "Documents", location: .home("Documents")),
@@ -433,7 +433,7 @@ enum AppConstants {
                 // ~/.Trash is a real directory, so it opens in Finder like any
                 // other quick folder. Typing "trash" pins it; ⌘D empties it.
                 QuickFolderDefinition(
-                    title: "Trash", location: .home(".Trash"), subtitle: "Pinned · ⌘D to empty"),
+                    title: "Trash", location: .home(".Trash"), subtitle: "已固定 · ⌘D 清空废纸篓"),
             ]
         }
 
@@ -455,20 +455,20 @@ enum AppConstants {
             static let maxStoredCharacters = 30_000
             /// Row label length; longer clips are elided.
             static let maxTitleCharacters = 80
-            static let emptyEntryTitle = "(Empty text)"
+            static let emptyEntryTitle = "(空文本)"
             static let foregroundPollInterval: TimeInterval = 0.35
             static let backgroundPollInterval: TimeInterval = 0.9
             static let burstPollInterval: TimeInterval = 0.08
             static let burstSampleCount = 10
-            static let copiedBanner = "Copied clipboard item"
-            static let deletedBanner = "Clipboard item deleted"
-            static let nonFileBanner = "Clipboard items are not files"
+            static let copiedBanner = "已复制剪贴板条目"
+            static let deletedBanner = "已删除剪贴板条目"
+            static let nonFileBanner = "剪贴板条目不是文件"
             static let copiedBannerDuration = 1.2
             static let infoBannerDuration = 1.1
             /// Why a Cmd+I paste could not happen.
             static let accessibilityDeniedBanner =
-                "Allow Look under Privacy > Accessibility to paste into other apps"
-            static let secureInputBanner = "Secure input is on, so paste is blocked here"
+                "请在系统设置 › 隐私与安全性 › 辅助功能中允许 Look 粘贴到其他应用"
+            static let secureInputBanner = "当前处于安全输入模式，无法粘贴"
             static let blockedBannerDuration = 3.0
         }
 
@@ -493,14 +493,14 @@ enum AppConstants {
             static let fileExtension = "png"
             /// Core sweeps by hash prefix, so any suffix here is safe.
             static let thumbnailSuffix = ".thumb"
-            static let unnamedLabelPrefix = "Image from"
-            static let unnamedLabelFallbackSource = "screen"
-            static let copiedBanner = "Copied image"
-            static let deletedBanner = "Image removed from history"
+            static let unnamedLabelPrefix = "截图来自"
+            static let unnamedLabelFallbackSource = "屏幕"
+            static let copiedBanner = "已复制图片"
+            static let deletedBanner = "已从历史中移除图片"
         }
 
         enum Help {
-            static let commandModeInfoBanner = "Help is available in app list mode"
+            static let commandModeInfoBanner = "帮助面板仅在应用列表模式下可用"
         }
 
         /// How long the launcher may stay hidden before the next open returns
@@ -662,7 +662,7 @@ enum AppConstants {
             /// Drawn on a user tile that named no `icon`.
             static let customTileFallbackIcon = "bolt"
             /// Now Playing caption when nothing is playing on the system.
-            static let nowPlayingIdleTitle = "Nothing playing"
+            static let nowPlayingIdleTitle = "暂无播放"
             /// How often to re-read system now-playing while the launcher is open,
             /// so external changes (pausing in a browser) are reflected.
             static let nowPlayingPollSeconds: TimeInterval = 1.5
@@ -678,9 +678,9 @@ enum AppConstants {
             static let headerClockDateFontSize: CGFloat = 12.5
 
             /// Caption under today's lunar day/month in the clock tile.
-            static let lunarLabel = "Lunar"
+            static let lunarLabel = "农历"
             /// Caption when today falls in the intercalary (leap) lunar month.
-            static let lunarLeapLabel = "Lunar leap"
+            static let lunarLeapLabel = "闰"
 
             /// SF Symbol for the Battery info tile, and its label when a battery
             /// is present.
@@ -689,20 +689,20 @@ enum AppConstants {
             static let batteryChargingIconName = "battery.100.bolt"
             /// On a machine with no battery (e.g. a Mac mini), the Battery tile
             /// shows system uptime instead, with this label and icon.
-            static let uptimeLabel = "Uptime"
+            static let uptimeLabel = "运行时间"
             static let uptimeIconName = "clock.arrow.circlepath"
         }
 
         /// Catalog order is the whole shortcut mapping: ⌘N selects the Nth entry
         /// (see `onSelectCommandByIndex`), so reordering this list is enough.
         private static let commandDefinitions: [(id: String, detail: String, placeholder: String)] = [
-            (Command.calc, "Evaluate math expression", "Type math expression"),
-            (Command.pomo, "Pomodoro focus timer", "Manage focus sessions"),
-            (Command.todo, "Daily tasks & progress", "Search tasks & dates"),
-            (Command.speed, "Measure internet download, upload, and latency", "Measures on open"),
-            (Command.kill, "Force kill app or process by name, PID, or port", "Type a name, PID, or port"),
-            (Command.shell, "Run a shell command", "Type shell command"),
-            (Command.sys, "Show system information", "View system info"),
+            (Command.calc, "计算数学表达式", "输入数学表达式"),
+            (Command.pomo, "番茄钟专注计时器", "管理专注计时"),
+            (Command.todo, "每日待办与进度统计", "搜索任务与日期"),
+            (Command.speed, "测试网络下载、上传速度与延迟", "打开即自动测速"),
+            (Command.kill, "按名称、PID 或端口强制结束进程", "输入名称、PID 或端口号"),
+            (Command.shell, "运行 Shell 命令", "输入 Shell 命令"),
+            (Command.sys, "查看系统硬件与状态信息", "查看系统信息"),
         ]
 
         static let commandCatalog: [AppCommand] = commandDefinitions.map { definition in
@@ -744,7 +744,7 @@ enum AppConstants {
         static let commandHint = HintText.Launcher.command
         static let killHint = HintText.Launcher.kill
         static let sysHint = HintText.Launcher.sys
-        static let commandEmptyMessage = "Type expression and press Enter"
+        static let commandEmptyMessage = "输入表达式并按 Enter"
     }
 
     enum ThemeUI {
@@ -765,7 +765,7 @@ enum AppConstants {
         static let disabledControlOpacity: Double = 0.4
         /// Appended to a picker entry this OS cannot render, so a value carried
         /// over from a newer machine reads as inert rather than broken.
-        static let unsupportedSuffix = "(needs macOS 26)"
+        static let unsupportedSuffix = "(需 macOS 26+)"
     }
 
     enum FileScan {

@@ -45,7 +45,7 @@ struct TodoAnalyticsPage: View {
 
     private var trendSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            sectionLabel("chart.bar", "Completion trend · 30 days")
+            sectionLabel("chart.bar", "完成趋势 · 近 30 天")
             VStack(spacing: 4) {
                 TodoLineChart(data: trend, floor: state.taskLimit, themeStore: themeStore)
                     .frame(height: 92)
@@ -69,7 +69,7 @@ struct TodoAnalyticsPage: View {
     private var heatmapSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
-                sectionLabel("calendar", "Activity · last year")
+                sectionLabel("calendar", "活跃度 · 近一年")
                 Spacer()
                 TodoHeatLegend(themeStore: themeStore)
             }
@@ -81,7 +81,7 @@ struct TodoAnalyticsPage: View {
 
     private var insightsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            sectionLabel("sparkles", "Insights · last 30 days (Tasks)")
+            sectionLabel("sparkles", "统计概览 · 近 30 天（任务）")
             TodoInsightsStrip(themeStore: themeStore, trend: trend)
         }
     }
@@ -120,16 +120,16 @@ struct TodoInsightsStrip: View {
     var body: some View {
         HStack(spacing: 4) {
             tile(
-                "Avg / day", avgPerDay,
-                help: "Average tasks completed per day over the last 30 days")
+                "日均完成", avgPerDay,
+                help: "过去 30 天平均每天完成的任务数")
             divider
-            tile("Best day", "\(bestDay)", help: "Most tasks completed in a single day")
+            tile("单日最佳", "\(bestDay)", help: "单日完成任务数量最高纪录")
             divider
             tile(
-                "Active days", "\(activeDays)/\(trend.count)",
-                help: "Days with at least one task completed")
+                "活跃天数", "\(activeDays)/\(trend.count)",
+                help: "至少完成 1 项任务的天数")
             divider
-            tile("Done · 30d", "\(total)", help: "Total tasks completed in the last 30 days")
+            tile("30 天完成", "\(total)", help: "过去 30 天累计完成的任务总数")
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 14)
@@ -161,9 +161,9 @@ struct TodoStatStrip: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 4) {
-            TodoMetricColumn(themeStore: themeStore, label: "This week", stat: week)
+            TodoMetricColumn(themeStore: themeStore, label: "本周", stat: week)
             divider
-            TodoMetricColumn(themeStore: themeStore, label: "This month", stat: month)
+            TodoMetricColumn(themeStore: themeStore, label: "本月", stat: month)
             divider
             TodoStreakColumn(themeStore: themeStore, days: streak)
         }
@@ -223,7 +223,7 @@ struct TodoStreakColumn: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            metricTitle("Streak", themeStore)
+            metricTitle("连续打卡", themeStore)
 
             HStack(spacing: 12) {
                 Image(systemName: "flame.fill")
@@ -234,7 +234,7 @@ struct TodoStreakColumn: View {
                         Text("\(days)")
                             .font(themeStore.uiFont(size: 18, weight: .bold))
                             .foregroundStyle(themeStore.fontColor())
-                        Text("days")
+                        Text("天")
                             .font(themeStore.uiFont(size: 12))
                             .foregroundStyle(themeStore.secondaryTextColor())
                     }
@@ -386,7 +386,7 @@ struct TodoHeatmap: View {
 
     private func tooltip(_ day: TodoHeatDay) -> String {
         let date = TodoAnalytics.heatDateFormatter.string(from: day.date)
-        return day.hasTasks ? "\(date): \(day.done)/\(day.total) done" : "\(date): no tasks"
+        return day.hasTasks ? "\(date)：已完成 \(day.done)/\(day.total)" : "\(date)：无任务"
     }
 }
 
@@ -395,13 +395,13 @@ struct TodoHeatLegend: View {
 
     var body: some View {
         HStack(spacing: 5) {
-            Text("Less")
+            Text("少")
             ForEach(0..<5, id: \.self) { l in
                 RoundedRectangle(cornerRadius: 2, style: .continuous)
                     .fill(TodoHeatColors.color(l, themeStore: themeStore))
                     .frame(width: 10, height: 10)
             }
-            Text("More")
+            Text("多")
         }
         .font(.system(size: 10, design: .monospaced))
         .foregroundStyle(themeStore.mutedTextColor())

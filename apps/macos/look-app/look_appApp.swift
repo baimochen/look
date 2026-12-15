@@ -78,26 +78,26 @@ struct look_appApp: App {
             CommandGroup(replacing: .appSettings) {}
 
             CommandGroup(replacing: .appTermination) {
-                Button("Hide Look") {
+                Button("隐藏 Look") {
                     NotificationCenter.default.post(name: .lookHideLauncherRequested, object: nil)
                 }
                 .keyboardShortcut("q", modifiers: [.command])
 
-                Button("Quit Look") {
+                Button("退出 Look") {
                     NSApplication.shared.terminate(nil)
                 }
                 .keyboardShortcut("q", modifiers: [.command, .option])
             }
 
             CommandGroup(after: .appSettings) {
-                Button("Theme Settings") {
+                Button("主题与设置") {
                     DispatchQueue.main.async {
                         NotificationCenter.default.post(name: .lookToggleSettingsRequested, object: nil)
                     }
                 }
                 .configuredShortcut(.viewSettings)
 
-                Button("Reload Config") {
+                Button("重新加载配置") {
                     DispatchQueue.main.async {
                         NotificationCenter.default.post(name: .lookReloadConfigRequested, object: nil)
                     }
@@ -106,21 +106,21 @@ struct look_appApp: App {
 
                 Divider()
 
-                Button("Zoom In") {
+                Button("放大界面") {
                     DispatchQueue.main.async {
                         themeStore.zoomIn()
                     }
                 }
                 .configuredShortcut(.viewZoomIn)
 
-                Button("Zoom Out") {
+                Button("缩小界面") {
                     DispatchQueue.main.async {
                         themeStore.zoomOut()
                     }
                 }
                 .configuredShortcut(.viewZoomOut)
 
-                Button("Actual Size") {
+                Button("实际大小") {
                     DispatchQueue.main.async {
                         themeStore.resetZoom()
                     }

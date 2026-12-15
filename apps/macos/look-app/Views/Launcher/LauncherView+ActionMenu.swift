@@ -17,7 +17,7 @@ extension LauncherView {
     enum Confirm {
         static let yes = "srcconfirm:yes"
         static let no = "srcconfirm:no"
-        static let cancelTitle = "Cancel"
+        static let cancelTitle = "取消"
     }
 
     /// What the menu lists right now: the pending question when one is waiting,
@@ -47,7 +47,7 @@ extension LauncherView {
         }
         catchUpPanel()
         guard !actionMenuDescriptors.isEmpty else {
-            showBanner("Nothing to do here", style: .info, duration: 1.2)
+            showBanner("此项目暂无可用操作", style: .info, duration: 1.2)
             return
         }
         actionMenuIndex = 0
@@ -160,7 +160,7 @@ extension LauncherView {
                 guard let planned, planned.error == nil else {
                     closeActionMenu()
                     showBanner(
-                        "\(title): \(planned?.error ?? "the core did not answer")",
+                        "\(title)：\(planned?.error ?? "核心引擎未响应")",
                         style: .error, duration: 4.0)
                     return
                 }
@@ -188,7 +188,7 @@ extension LauncherView {
                 EngineBridge.shared.runVerb(candidateID: candidate, plan: plan)
             }.value
             await MainActor.run {
-                if let failure = ran?.error ?? (ran == nil ? "the core did not answer" : nil) {
+                if let failure = ran?.error ?? (ran == nil ? "核心引擎未响应" : nil) {
                     showBanner("\(title): \(failure)", style: .error, duration: 4.0)
                     return
                 }
@@ -196,7 +196,7 @@ extension LauncherView {
                 // No summary means the connector has not answered yet, which
                 // is not the same as it having finished.
                 showBanner(
-                    ran.summary ?? "\(title): started", style: ran.ok ? .info : .warning,
+                    ran.summary ?? "\(title)：已开始", style: ran.ok ? .info : .warning,
                     duration: ran.ok ? 2.0 : 4.0)
             }
         }

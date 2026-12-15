@@ -72,7 +72,7 @@ private struct LaunchpadTodoTile: View {
                     Text("\(stat.done)/\(stat.total)")
                         .font(themeStore.uiFont(size: 26, weight: .bold))
                         .foregroundColor(themeStore.fontColor())
-                    Text("done today")
+                    Text("今日已完成")
                         .font(themeStore.uiFont(size: Const.titleFontSize))
                         .foregroundColor(themeStore.secondaryTextColor())
                 }
@@ -98,7 +98,7 @@ private struct LaunchpadTodoTile: View {
 
     private var nextTaskLabel: String {
         let tasks = openTasks
-        guard !tasks.isEmpty else { return "All clear" }
+        guard !tasks.isEmpty else { return "今日任务已全部完成" }
         return tasks[taskIndex % tasks.count]
     }
 }
@@ -133,9 +133,9 @@ private struct LaunchpadPomoTile: View {
     }
 
     private var phaseLabel: String {
-        let phase = state.currentSession?.type == .focus ? "Focus" : "Break"
+        let phase = state.currentSession?.type == .focus ? "专注" : "休息"
         guard let index = state.activeIndex else { return phase }
-        return "\(phase) - session \(index + 1)/\(state.sessions.count)"
+        return "\(phase) - 第 \(index + 1)/\(state.sessions.count) 节"
     }
 }
 
@@ -205,7 +205,7 @@ private enum LunarToday {
             lunar.leap
             ? AppConstants.Launcher.Launchpad.lunarLeapLabel
             : AppConstants.Launcher.Launchpad.lunarLabel
-        return "\(lunar.day)/\(lunar.month) \(name)"
+        return "\(name) \(lunar.month)月\(lunar.day)日"
     }
 }
 
@@ -219,7 +219,7 @@ private struct LunarBadge: View {
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 0) {
-            Text("\(lunar.day)/\(lunar.month)")
+            Text("\(lunar.month)月\(lunar.day)日")
                 .font(themeStore.uiFont(size: Const.captionFontSize + 5, weight: .semibold))
                 .foregroundColor(themeStore.secondaryTextColor())
                 .monospacedDigit()

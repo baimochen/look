@@ -34,9 +34,9 @@ enum PomoTimerStyle: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .modern: return "Modern Ring"
-        case .vintage: return "Vintage Dial"
-        case .minimal: return "Minimal Text"
+        case .modern: return "现代圆环"
+        case .vintage: return "复古表盘"
+        case .minimal: return "极简数字"
         }
     }
 }
@@ -44,12 +44,12 @@ enum PomoTimerStyle: String, CaseIterable, Identifiable {
 enum PomoCommand {
     static func defaultSessions() -> [PomoSession] {
         [
-            PomoSession(type: .focus, durationMinutes: 30, name: "Deep Work"),
-            PomoSession(type: .break, durationMinutes: 5, name: "Short Break"),
-            PomoSession(type: .focus, durationMinutes: 30, name: "Review"),
-            PomoSession(type: .break, durationMinutes: 5, name: "Short Break"),
-            PomoSession(type: .focus, durationMinutes: 30, name: "Wrap Up"),
-            PomoSession(type: .break, durationMinutes: 15, name: "Long Break"),
+            PomoSession(type: .focus, durationMinutes: 30, name: "深度专注"),
+            PomoSession(type: .break, durationMinutes: 5, name: "短暂休息"),
+            PomoSession(type: .focus, durationMinutes: 30, name: "回顾整理"),
+            PomoSession(type: .break, durationMinutes: 5, name: "短暂休息"),
+            PomoSession(type: .focus, durationMinutes: 30, name: "收尾总结"),
+            PomoSession(type: .break, durationMinutes: 15, name: "长休息"),
         ]
     }
 
@@ -184,8 +184,8 @@ enum PomoNotifications {
         ensurePermission { granted in
             guard granted else { return }
             let content = UNMutableNotificationContent()
-            content.title = session.type == .focus ? "Focus ending soon" : "Break ending soon"
-            content.body = "\(session.name) - \(secondsLeft)s left"
+            content.title = session.type == .focus ? "专注即将结束" : "休息即将结束"
+            content.body = "\(session.name) - 剩余 \(secondsLeft) 秒"
             content.sound = .default
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
@@ -196,12 +196,12 @@ enum PomoNotifications {
     static func notifyPhaseTransition(finished: PomoSession, next: PomoSession?) {
         pomoNotifLog.notice("notifyPhaseTransition finished=\(finished.name, privacy: .public) hasNext=\(next != nil)")
         NSSound(named: "Glass")?.play()
-        let title = finished.type == .focus ? "Focus done" : "Break done"
+        let title = finished.type == .focus ? "专注已完成" : "休息已结束"
         let subtitle: String
         if let next {
-            subtitle = "Next: \(next.name) (\(next.durationMinutes) min)"
+            subtitle = "下一阶段：\(next.name)（\(next.durationMinutes) 分钟）"
         } else {
-            subtitle = "All sessions complete"
+            subtitle = "所有番茄钟阶段已完成"
         }
         NotificationCenter.default.post(
             name: .lookPomoStatusMessage,
@@ -211,11 +211,11 @@ enum PomoNotifications {
         ensurePermission { granted in
             guard granted else { return }
             let content = UNMutableNotificationContent()
-            content.title = finished.type == .focus ? "Focus done" : "Break done"
+            content.title = finished.type == .focus ? "专注已完成" : "休息已结束"
             if let next {
-                content.body = "Next: \(next.name) (\(next.durationMinutes) min)"
+                content.body = "下一阶段：\(next.name)（\(next.durationMinutes) 分钟）"
             } else {
-                content.body = "All sessions complete"
+                content.body = "所有番茄钟阶段已完成"
             }
             content.sound = .default
             content.interruptionLevel = .timeSensitive

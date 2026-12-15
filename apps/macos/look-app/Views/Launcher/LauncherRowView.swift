@@ -177,21 +177,21 @@ struct LauncherRowView: View, Equatable {
 
     private var kindLabel: String {
         if result.isSettingsRow {
-            return "Setting"
+            return "设置"
         }
         switch result.kind {
         case .app:
-            return "App"
+            return "应用"
         case .file:
-            return "File"
+            return "文件"
         case .folder:
-            return "Folder"
+            return "文件夹"
         case .clipboard:
-            return result.isClipboardImage ? "Image" : "Clipboard"
+            return result.isClipboardImage ? "图片" : "剪贴板"
         case .process:
-            return "Process"
+            return "进程"
         case .action:
-            return "Action"
+            return "动作"
         }
     }
 

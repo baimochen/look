@@ -234,9 +234,9 @@ extension LauncherView {
         Task {
             do {
                 let summary = try await actionController.performQuickAction(planned)
-                showBanner("\(summary)  ·  ⌘Z undo", duration: 3.0)
+                showBanner("\(summary)  ·  ⌘Z 撤销", duration: 3.0)
             } catch {
-                showBanner("Failed: \(error.localizedDescription)", style: .error, duration: 4.0)
+                showBanner("失败：\(error.localizedDescription)", style: .error, duration: 4.0)
             }
         }
     }

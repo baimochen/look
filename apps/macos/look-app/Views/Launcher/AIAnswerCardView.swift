@@ -178,11 +178,11 @@ struct AIAnswerCardView: View {
     @ViewBuilder
     private var statusLine: some View {
         if controller.state == .streaming, isEmptySoFar {
-            Text("Thinking…")
+            Text("思考中…")
                 .font(themeStore.uiFont(size: fontSize, weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
         } else if controller.state == .failed, isEmptySoFar {
-            Text("Couldn't find an answer.")
+            Text("未能找到回答。")
                 .font(themeStore.uiFont(size: fontSize, weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
         }

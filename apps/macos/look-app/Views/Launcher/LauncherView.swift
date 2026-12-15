@@ -1831,7 +1831,7 @@ struct LauncherView: View {
                         // top without scrolling.
                         if let choice = actionController.pendingChoice {
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Which one?  ·  number + Enter  ·  Esc cancels")
+                                Text("选择哪一项？ · 数字键 + Enter · Esc 取消")
                                     .font(
                                         themeStore.uiFont(
                                             size: CGFloat(themeStore.settings.fontSize - 3), weight: .semibold)
@@ -1922,14 +1922,14 @@ struct LauncherView: View {
                                 .padding(.horizontal, 4)
                             } else {
                                 VStack(alignment: .leading, spacing: 6) {
-                                    Text("Add events and reminders, or ask anything")
+                                    Text("添加日程与提醒事项，或任意提问")
                                         .font(
                                             themeStore.uiFont(
                                                 size: CGFloat(themeStore.settings.fontSize), weight: .semibold)
                                         )
                                         .foregroundStyle(themeStore.fontColor())
                                     Text(
-                                        "add lunch with Sarah tomorrow 1pm\nremind me to call mom @ 5pm\nhow do I list open ports on macOS?"
+                                        "例如：明天下午 1 点和张三吃午饭\n提醒我下午 5 点给家里打电话\nmacOS 怎么查看占用端口的进程？"
                                     )
                                     .font(
                                         themeStore.uiFont(
@@ -2025,7 +2025,7 @@ struct LauncherView: View {
 
     private static let userDisplayName: String = {
         let name = NSFullUserName()
-        return name.isEmpty ? "You" : name
+        return name.isEmpty ? "我" : name
     }()
 
     /// Chat header: a system symbol for the user, Look's own app icon (nil
@@ -2142,7 +2142,7 @@ struct LauncherView: View {
     private var actionThinkingBar: some View {
         HStack(spacing: 10) {
             ProgressView().controlSize(.small)
-            Text("Thinking...")
+            Text("思考中...")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                 .foregroundStyle(themeStore.mutedTextColor())
             Spacer(minLength: 0)
@@ -2157,14 +2157,14 @@ struct LauncherView: View {
     private var stopGenerationBar: some View {
         HStack(spacing: 10) {
             ProgressView().controlSize(.small)
-            Text("Generating...")
+            Text("生成中...")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                 .foregroundStyle(themeStore.mutedTextColor())
             Spacer(minLength: 0)
             Button {
                 chat.stopGeneration()
             } label: {
-                Label("Stop", systemImage: "stop.fill")
+                Label("停止", systemImage: "stop.fill")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
                     .foregroundStyle(themeStore.fontColor())
                     .padding(.horizontal, 10)
@@ -2172,7 +2172,7 @@ struct LauncherView: View {
                     .background(themeStore.surfaceFill(), in: Capsule())
             }
             .buttonStyle(.plain)
-            .help("Stop generating (⌘.)")
+            .help("停止生成 (⌘.)")
             Text("⌘.")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
@@ -2815,8 +2815,8 @@ struct LauncherView: View {
         if !isCommandMode, let pendingHideAppResult {
             ConfirmActionBar(
                 icon: NSWorkspace.shared.icon(forFile: pendingHideAppResult.path),
-                title: "Hide \(pendingHideAppResult.title)?",
-                detail: "Add it to app_exclude_names in .look/config.",
+                title: "确认隐藏 \(pendingHideAppResult.title)？",
+                detail: "将添加到 .look/config 的 app_exclude_names 列表中。",
                 themeStore: themeStore,
                 onConfirm: { confirmHideSelectedApp() },
                 onCancel: { cancelHideSelectedApp() }

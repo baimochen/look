@@ -163,7 +163,8 @@ extension LauncherView {
             return
         }
         guard let adapter = ActionAdapterRegistry.adapter(for: descriptor.actionId) else {
-            showBanner("\(descriptor.title) is not available", style: .info, duration: Banner.unavailable)
+            let localizedTitle = QuickActionLocalization.title(for: descriptor.actionId, fallback: descriptor.title)
+            showBanner("\(localizedTitle) 暂不可用", style: .info, duration: Banner.unavailable)
             return
         }
         // Ignore a press while anything under this action is still applying, including

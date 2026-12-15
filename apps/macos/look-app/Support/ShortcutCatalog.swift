@@ -35,10 +35,10 @@ enum ShortcutTopic: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .main: return "Main"
+        case .main: return "常规"
         case .ai: return "AI"
-        case .prefixes: return "Prefixes"
-        case .command: return "Command"
+        case .prefixes: return "前缀"
+        case .command: return "命令"
         }
     }
 }
@@ -66,7 +66,7 @@ enum ShortcutTopicFilter: CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .all: return "All"
+        case .all: return "全部"
         case .topic(let topic): return topic.label
         }
     }
@@ -103,165 +103,165 @@ struct ShortcutGroup: Identifiable {
 enum ShortcutCatalog {
     static let groups: [ShortcutGroup] = [
         ShortcutGroup(
-            title: "Global", topic: .main,
+            title: "全局", topic: .main,
             entries: [
-                ShortcutEntry("global.toggleLauncher", "Cmd+Space", "Show or hide Look from any app"),
+                ShortcutEntry("global.toggleLauncher", "Cmd+Space", "在任意应用中显示或隐藏 Look"),
                 ShortcutEntry(
-                    "global.quit", "Cmd+Option+Q", "Quit Look for good - Cmd+Q only hides it", remappable: false),
+                    "global.quit", "Cmd+Option+Q", "彻底退出 Look（Cmd+Q 仅隐藏窗口）", remappable: false),
             ]),
 
         ShortcutGroup(
-            title: "Main", topic: .main,
+            title: "主界面", topic: .main,
             entries: [
-                ShortcutEntry("main.open", "Enter", "Open selected app/file/folder or copy selected clipboard item"),
-                ShortcutEntry("main.copy", "Cmd+C", "Copy selected file/folder to pasteboard"),
-                ShortcutEntry("main.pick", "Cmd+P", "Toggle pick on selected file/folder (multi-select copy)"),
-                ShortcutEntry("main.openPicked", "Shift+Enter", "Open all picked files/folders at once"),
-                ShortcutEntry("main.clearPicks", "Cmd+Shift+P", "Clear all picked items"),
+                ShortcutEntry("main.open", "Enter", "打开所选应用/文件/文件夹，或复制所选剪贴板内容"),
+                ShortcutEntry("main.copy", "Cmd+C", "复制所选文件/文件夹到剪贴板"),
+                ShortcutEntry("main.pick", "Cmd+P", "选中/取消选中当前文件或文件夹（多选复制）"),
+                ShortcutEntry("main.openPicked", "Shift+Enter", "一次性打开所有已选项目"),
+                ShortcutEntry("main.clearPicks", "Cmd+Shift+P", "清空所有已选项目"),
                 ShortcutEntry(
                     "main.trash", "Cmd+D",
-                    "Trash selected file/folder (Trash pin: empty it) or remove the clipboard item"),
+                    "将所选文件/文件夹移至废纸篓（选中废纸篓时为清空）或删除剪贴板记录"),
                 ShortcutEntry(
                     "main.actions", "Cmd+K / Ctrl+K",
-                    "Open the action menu for the selected row (Cmd+J/K or Ctrl+J/K move, Enter runs)"),
+                    "打开当前行的操作菜单（Cmd+J/K 或 Ctrl+J/K 移动，Enter 执行）"),
                 ShortcutEntry(
                     "main.quickActionToggle", "Cmd+O",
-                    "Flip the selected row's toggle (Bluetooth, Wi-Fi, Do Not Disturb)"),
-                ShortcutEntry("main.moveTab", "Tab / Shift+Tab", "Move selection"),
-                ShortcutEntry("main.moveArrows", "Up / Down", "Move selection"),
+                    "切换所选项目的开关状态（蓝牙、Wi-Fi、勿扰等）"),
+                ShortcutEntry("main.moveTab", "Tab / Shift+Tab", "切换选中项"),
+                ShortcutEntry("main.moveArrows", "Up / Down", "上下移动选中项"),
                 ShortcutEntry(
-                    "main.openByDigit", "Ctrl+1..9", "Open the row whose icon shows that digit"),
+                    "main.openByDigit", "Ctrl+1..9", "直接打开图标上显示对应数字的结果行"),
                 ShortcutEntry(
-                    "apps.focusByDigit", "Cmd+1..9", "Switch to the search bar app whose icon shows that digit"),
-                ShortcutEntry("main.reveal", "Cmd+F", "Reveal selected app/file/folder in Finder"),
+                    "apps.focusByDigit", "Cmd+1..9", "切换到搜索栏右侧显示对应数字的应用"),
+                ShortcutEntry("main.reveal", "Cmd+F", "在访达中显示所选应用/文件/文件夹"),
                 ShortcutEntry(
-                    "main.edit", "Cmd+E", "Open selected file/folder in your editor (set text_editor / code_editor)"),
+                    "main.edit", "Cmd+E", "用编辑器打开所选文件/文件夹（需配置 text_editor / code_editor）"),
                 ShortcutEntry(
                     "main.terminal", "Cmd+T",
-                    "Open a terminal there (set terminal); switches theme when no row is selected"),
-                ShortcutEntry("main.webSearch", "Cmd+Enter", "Search current query on the web"),
-                ShortcutEntry("main.commandMode", "Cmd+/", "Enter command mode"),
+                    "在该目录打开终端（需配置 terminal）；未选中行时切换主题"),
+                ShortcutEntry("main.webSearch", "Cmd+Enter", "在网页中搜索当前关键词"),
+                ShortcutEntry("main.commandMode", "Cmd+/", "进入命令模式"),
                 ShortcutEntry(
-                    "main.commandJump", ":cmd", "Jump to a command from home (e.g. :calc 2+2, :kill chrome)",
+                    "main.commandJump", ":cmd", "在首页直接跳转命令（如 :calc 2+2、:kill chrome）",
                     remappable: false),
-                ShortcutEntry("main.hideApp", "Cmd+Shift+H", "Hide the selected app from Look"),
-                ShortcutEntry("main.help", "Cmd+H", "Toggle this help screen"),
-                ShortcutEntry("main.back", "Esc", "Back / close (context dependent)"),
-                ShortcutEntry("main.hideLauncher", "Shift+Esc", "Hide launcher"),
+                ShortcutEntry("main.hideApp", "Cmd+Shift+H", "在 Look 中隐藏所选应用"),
+                ShortcutEntry("main.help", "Cmd+H", "打开或关闭此帮助页面"),
+                ShortcutEntry("main.back", "Esc", "返回上一级或关闭面板"),
+                ShortcutEntry("main.hideLauncher", "Shift+Esc", "隐藏启动器"),
             ]),
 
         // The strip on the empty home screen. Keys are the tile mnemonics from
         // the shared catalog (core/qactions), fired with Cmd.
         ShortcutGroup(
-            title: "Super actions", topic: .main,
+            title: "超级操作面板", topic: .main,
             entries: [
-                ShortcutEntry("super.bluetoothWifi", "Cmd+B / Cmd+W", "Toggle Bluetooth / Wi-Fi"),
+                ShortcutEntry("super.bluetoothWifi", "Cmd+B / Cmd+W", "开关蓝牙 / Wi-Fi"),
                 ShortcutEntry(
                     "super.themeAwake", "Cmd+T / Cmd+K",
-                    "Switch theme / toggle Keep Awake (empty query only; Cmd+T opens a terminal once a row is selected)"
+                    "切换深浅主题 / 开关防休眠（仅空输入时有效；选中行时 Cmd+T 打开终端）"
                 ),
-                ShortcutEntry("super.screensaverMic", "Cmd+S / Cmd+M", "Start screensaver / mute mic"),
-                ShortcutEntry("super.playPause", "Cmd+P", "Play/pause the current track"),
-                ShortcutEntry("super.power", "Cmd+R / Cmd+D", "Restart / Shut Down (press twice, Esc cancels)"),
+                ShortcutEntry("super.screensaverMic", "Cmd+S / Cmd+M", "启动屏保 / 麦克风静音切换"),
+                ShortcutEntry("super.playPause", "Cmd+P", "播放 / 暂停当前媒体"),
+                ShortcutEntry("super.power", "Cmd+R / Cmd+D", "重启 / 关机（连按两次确认，Esc 取消）"),
                 ShortcutEntry(
-                    "super.toggleStrip", "Settings > Appearance", "Show or hide the super actions strip",
+                    "super.toggleStrip", "设置 > 外观", "显示或隐藏超级操作面板",
                     remappable: false),
             ]),
 
         ShortcutGroup(
-            title: "Clipboard history", topic: .main,
+            title: "剪贴板历史", topic: .main,
             entries: [
-                ShortcutEntry("clipboard.copyBack", "Enter", "Copy selected history item back to clipboard"),
+                ShortcutEntry("clipboard.copyBack", "Enter", "将所选历史记录复制回剪贴板"),
                 ShortcutEntry(
                     "clipboard.paste", "Cmd+I",
-                    "Paste selected history item into the app you came from (text or image); on a file/folder, or with picks, paste those"
+                    "将所选历史记录直接粘贴到原应用（文本/图片）；选中文件或已多选时粘贴文件"
                 ),
-                ShortcutEntry("clipboard.remove", "Cmd+D", "Remove selected clipboard item from Look history"),
+                ShortcutEntry("clipboard.remove", "Cmd+D", "从 Look 历史记录中移除所选条目"),
             ]),
 
         ShortcutGroup(
-            title: "View & panels", topic: .main,
+            title: "视图与面板", topic: .main,
             entries: [
-                ShortcutEntry("view.settings", "Cmd+, / Cmd+Shift+,", "Open/close settings panel"),
-                ShortcutEntry("view.reloadConfig", "Cmd+Shift+;", "Reload .look/config"),
+                ShortcutEntry("view.settings", "Cmd+, / Cmd+Shift+,", "打开或关闭设置面板"),
+                ShortcutEntry("view.reloadConfig", "Cmd+Shift+;", "重新加载 ~/.look/config"),
                 ShortcutEntry(
                     "view.toggleLayout", "Cmd+Shift+C",
-                    "Switch between split and compact until Look quits (config unchanged)"),
-                ShortcutEntry("view.zoomOut", "Cmd+-", "Zoom UI scale out"),
-                ShortcutEntry("view.zoomIn", "Cmd+=", "Zoom UI scale in"),
+                    "临时在分栏与紧凑布局间切换（退出前有效，不修改配置）"),
+                ShortcutEntry("view.zoomOut", "Cmd+-", "缩小界面比例"),
+                ShortcutEntry("view.zoomIn", "Cmd+=", "放大界面比例"),
                 ShortcutEntry(
-                    "view.zoomReset", "Cmd+0", "Reset UI scale (opens the tenth session while the AI list is up)"),
+                    "view.zoomReset", "Cmd+0", "重置界面缩放（在 AI 列表中为打开第 10 条对话）"),
             ]),
 
         // The `>` assistant: the sessions list, a live conversation, and the keys
         // that only exist there (the running-apps strip is hidden in this mode,
         // so Cmd+digit addresses conversations instead of apps).
         ShortcutGroup(
-            title: "AI mode (>)", topic: .ai,
+            title: "AI 模式 (>)", topic: .ai,
             entries: [
                 ShortcutEntry(
-                    "ai.enter", ">", "Enter AI mode (a dead-end Enter on the home screen goes here too)",
+                    "ai.enter", ">", "进入 AI 模式（首页无搜索结果时直接按 Enter 也可进入）",
                     remappable: false),
-                ShortcutEntry("ai.send", "Enter", "Send the message, or open the highlighted conversation"),
-                ShortcutEntry("ai.newline", "Shift+Enter", "New line in the message (the box grows to 6 lines)"),
+                ShortcutEntry("ai.send", "Enter", "发送消息，或打开高亮的对话"),
+                ShortcutEntry("ai.newline", "Shift+Enter", "输入框换行（最多自动展开至 6 行）"),
                 ShortcutEntry(
-                    "ai.historyOlder", "Option+Up", "Walk back through your recent prompts, like a shell history"),
-                ShortcutEntry("ai.historyNewer", "Option+Down", "Walk forward through your recent prompts"),
-                ShortcutEntry("ai.selectText", "Shift+Up / Shift+Down", "Select text in the message you are composing"),
+                    "ai.historyOlder", "Option+Up", "向上翻阅历史提问（类似终端历史）"),
+                ShortcutEntry("ai.historyNewer", "Option+Down", "向下翻阅历史提问"),
+                ShortcutEntry("ai.selectText", "Shift+Up / Shift+Down", "在正在编辑的消息中选中文本"),
                 ShortcutEntry(
                     "ai.openSession", "Cmd+1..Cmd+9, Cmd+0",
-                    "Open the conversation carrying that chip (Cmd+0 is the tenth)"),
-                ShortcutEntry("ai.moveList", "Tab / Up / Down", "Move over the conversation list"),
-                ShortcutEntry("ai.deleteSession", "Cmd+D", "Delete the highlighted conversation"),
-                ShortcutEntry("ai.undo", "Cmd+Z", "Undo the last action, or restore a just-deleted conversation"),
-                ShortcutEntry("ai.stop", "Cmd+.", "Stop a streaming answer"),
+                    "打开对应编号的对话（Cmd+0 为第 10 条）"),
+                ShortcutEntry("ai.moveList", "Tab / Up / Down", "在对话列表中上下移动"),
+                ShortcutEntry("ai.deleteSession", "Cmd+D", "删除高亮的对话"),
+                ShortcutEntry("ai.undo", "Cmd+Z", "撤销上一次操作，或恢复刚删除的对话"),
+                ShortcutEntry("ai.stop", "Cmd+.", "停止当前正在生成的回答"),
                 ShortcutEntry(
-                    "ai.mention", "@name", "Attach a file to the message (Enter picks the highlighted one)",
+                    "ai.mention", "@name", "在消息中引用文件（Enter 选中高亮文件）",
                     remappable: false),
-                ShortcutEntry("ai.exactTime", "@ 5pm", "Set an exact time on an event or reminder", remappable: false),
+                ShortcutEntry("ai.exactTime", "@ 5pm", "为日程或提醒事项指定具体时间", remappable: false),
                 ShortcutEntry(
-                    "ai.chooseNumbered", "1, 2, 3 + Enter", "Answer a \u{201C}which one?\u{201D} list",
+                    "ai.chooseNumbered", "1, 2, 3 + Enter", "回答“选择哪一项”的编号列表",
                     remappable: false),
-                ShortcutEntry("ai.help", "Cmd+H", "Open this help without leaving the conversation"),
-                ShortcutEntry("ai.escape", "Esc", "Close the file popup, then leave the conversation"),
-                ShortcutEntry("ai.leave", "Shift+Esc", "Leave AI mode straight to the home screen"),
+                ShortcutEntry("ai.help", "Cmd+H", "不离开对话直接打开帮助面板"),
+                ShortcutEntry("ai.escape", "Esc", "先关闭文件浮窗，再退出当前对话"),
+                ShortcutEntry("ai.leave", "Shift+Esc", "直接退出 AI 模式回到首页"),
             ]),
 
-        ShortcutGroup(title: "Query prefixes", topic: .prefixes, entries: prefixEntries),
+        ShortcutGroup(title: "查询前缀", topic: .prefixes, entries: prefixEntries),
 
         ShortcutGroup(
-            title: "Command mode", topic: .command,
+            title: "命令模式", topic: .command,
             entries: [commandSwitchEntry] + [
-                ShortcutEntry("command.switchTab", "Tab / Shift+Tab", "Switch command"),
-                ShortcutEntry("command.byPort", "3000", "Find process by port or PID", remappable: false),
-                ShortcutEntry("command.killSelect", "Up / Down", "Select app in kill results"),
-                ShortcutEntry("command.killConfirm", "Y / N", "Confirm/cancel kill action"),
-                ShortcutEntry("command.back", "Esc", "Back to the app list"),
+                ShortcutEntry("command.switchTab", "Tab / Shift+Tab", "切换命令"),
+                ShortcutEntry("command.byPort", "3000", "按端口号或 PID 查找进程", remappable: false),
+                ShortcutEntry("command.killSelect", "Up / Down", "在进程结果中选择应用"),
+                ShortcutEntry("command.killConfirm", "Y / N", "确认 / 取消结束进程操作"),
+                ShortcutEntry("command.back", "Esc", "返回应用列表"),
             ]),
 
         ShortcutGroup(
-            title: "Pomodoro (/pomo)", topic: .command,
+            title: "番茄钟 (/pomo)", topic: .command,
             entries: [
-                ShortcutEntry("pomo.startPause", "Space", "Start / pause the active session"),
-                ShortcutEntry("pomo.reset", "R", "Reset the timer back to idle"),
-                ShortcutEntry("pomo.music", "P", "Toggle music play / pause"),
+                ShortcutEntry("pomo.startPause", "Space", "开始 / 暂停当前计时"),
+                ShortcutEntry("pomo.reset", "R", "重置计时器回到初始状态"),
+                ShortcutEntry("pomo.music", "P", "播放 / 暂停背景音乐"),
                 ShortcutEntry(
-                    "pomo.standby", "Mouse / key idle",
-                    "After 5s, panel fades to clock-only standby; any input restores", remappable: false),
+                    "pomo.standby", "无操作 5 秒",
+                    "闲置 5 秒后自动淡入极简时钟待机界面，任意输入恢复", remappable: false),
                 ShortcutEntry(
-                    "pomo.menuBar", "Menu bar item", "Click the timer icon in the menu bar to jump back into /pomo",
+                    "pomo.menuBar", "菜单栏图标", "点击顶部菜单栏计时图标可快速回到 /pomo",
                     remappable: false),
             ]),
 
         ShortcutGroup(
-            title: "Todo & Speed panels", topic: .command,
+            title: "待办与测速 (/todo & /speed)", topic: .command,
             entries: [
-                ShortcutEntry("todo.togglePage", "Cmd+N", "Switch the Tasks / Stats page inside /todo"),
-                ShortcutEntry("todo.save", "Cmd+S", "Save changes inside /todo"),
-                ShortcutEntry("todo.undo", "Cmd+Z", "Undo the last task change inside /todo"),
-                ShortcutEntry("todo.redo", "Cmd+Shift+Z", "Redo an undone task change inside /todo"),
-                ShortcutEntry("speed.rerun", "R", "Run the test again inside /speed"),
-                ShortcutEntry("speed.revealAddress", "E", "Show or hide the public address inside /speed"),
+                ShortcutEntry("todo.togglePage", "Cmd+N", "在 /todo 中切换「任务 / 统计」页面"),
+                ShortcutEntry("todo.save", "Cmd+S", "在 /todo 中保存更改"),
+                ShortcutEntry("todo.undo", "Cmd+Z", "在 /todo 中撤销上一步任务修改"),
+                ShortcutEntry("todo.redo", "Cmd+Shift+Z", "在 /todo 中重做已撤销的修改"),
+                ShortcutEntry("speed.rerun", "R", "在 /speed 中重新测速"),
+                ShortcutEntry("speed.revealAddress", "E", "在 /speed 中显示或隐藏公网 IP 地址"),
             ]),
     ]
 
@@ -293,6 +293,6 @@ enum ShortcutCatalog {
         let commands = AppConstants.Launcher.commandCatalog
         let names = commands.map { "/\($0.id)" }.joined(separator: ", ")
         let keys = commands.isEmpty ? "Cmd+1" : "Cmd+1..\(commands.count)"
-        return ShortcutEntry("command.switchByIndex", keys, "Switch directly to \(names)", remappable: false)
+        return ShortcutEntry("command.switchByIndex", keys, "直接切换到 \(names)", remappable: false)
     }
 }

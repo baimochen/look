@@ -22,7 +22,7 @@ struct PendingActionBar: View {
                 .foregroundStyle(themeStore.accentColor())
             VStack(alignment: .leading, spacing: isCompound ? 6 : 2) {
                 if isCompound {
-                    Text("Do \(steps.count) things?")
+                    Text("确认执行这 \(steps.count) 项操作？")
                         .font(themeStore.uiFont(size: CGFloat(fontSize), weight: .semibold))
                         .foregroundStyle(themeStore.fontColor())
                 }

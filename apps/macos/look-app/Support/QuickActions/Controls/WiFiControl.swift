@@ -12,12 +12,12 @@ struct WiFiControl: SystemControl {
     }
 
     func state() async -> ActionState {
-        guard let interface else { return .unavailable("No Wi-Fi hardware") }
+        guard let interface else { return .unavailable("未检测到 Wi-Fi 硬件") }
         return interface.powerOn() ? .on : .off
     }
 
     func apply(_ intent: ActionIntent) async -> ActionOutcome {
-        guard let interface else { return .failed("No Wi-Fi hardware") }
+        guard let interface else { return .failed("未检测到 Wi-Fi 硬件") }
 
         let target: Bool
         switch intent {
@@ -31,10 +31,10 @@ struct WiFiControl: SystemControl {
 
         do {
             try interface.setPower(target)
-            return .ok(banner: "Wi-Fi \(target ? "on" : "off")")
+            return .ok(banner: "Wi-Fi 已\(target ? "开启" : "关闭")")
         } catch {
             Self.log.error("wifi setPower failed: \(error.localizedDescription, privacy: .public)")
-            return .failed("Could not turn Wi-Fi \(target ? "on" : "off")")
+            return .failed("无法\(target ? "开启" : "关闭") Wi-Fi")
         }
     }
 }

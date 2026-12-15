@@ -45,6 +45,6 @@ struct KeepAwakeControl: SystemControl {
             return .failed("Keep Awake has no run action")
         }
         await MainActor.run { KeepAwakeManager.shared.setActive(target) }
-        return .ok(banner: target ? "Keep Awake on" : "Keep Awake off")
+        return .ok(banner: target ? "防休眠已开启" : "防休眠已关闭")
     }
 }

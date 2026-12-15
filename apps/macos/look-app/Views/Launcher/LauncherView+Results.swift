@@ -191,7 +191,7 @@ extension LauncherView {
         // (x-apple.systempreferences:, https:, …) to LaunchServices. The
         // configuration-based async variant misroutes non-file URLs to Finder.
         guard let url = URL(string: target) else {
-            showBanner("Invalid target URL", style: .error, duration: 1.2)
+            showBanner("无效的目标链接", style: .error, duration: 1.2)
             return
         }
         if !NSWorkspace.shared.open(url) {
@@ -228,7 +228,7 @@ extension LauncherView {
             }.value
             await MainActor.run {
                 guard let file = block?.file, FileManager.default.fileExists(atPath: file) else {
-                    showBanner("Couldn't find the file that declares this", style: .info, duration: 1.6)
+                    showBanner("找不到声明此项的配置文件", style: .info, duration: 1.6)
                     return
                 }
                 NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file)])
@@ -247,7 +247,7 @@ extension LauncherView {
         // otherwise rank the row up, close the window, and do nothing, with no
         // way for the user to tell that it failed.
         guard let blockID = SourceBlockCatalog.blockID(fromCandidateID: selected.id) else {
-            showBanner("Couldn't tell which block this row belongs to", style: .error, duration: 2.0)
+            showBanner("无法识别该行所属的扩展块", style: .error, duration: 2.0)
             return
         }
         // A listing block's own row is a place, not a deed: Enter goes in and
@@ -345,7 +345,7 @@ extension LauncherView {
         if FileManager.default.fileExists(atPath: path) { return true }
 
         showBanner(
-            "This \(kind.rawValue) no longer exists - refreshing index",
+            "该项目已不存在，正在刷新索引",
             style: .error,
             duration: 1.6
         )
@@ -380,7 +380,7 @@ extension LauncherView {
                 duration: AppConstants.Launcher.Clipboard.infoBannerDuration
             )
         case .process:
-            showBanner("Processes can't be revealed in Finder", style: .info, duration: 1.2)
+            showBanner("进程无法在访达中显示", style: .info, duration: 1.2)
         case .action:
             // A block's row may name a path of its own (`format = "json"`), and
             // then it is an ordinary filesystem object that reveals like one.
@@ -423,7 +423,7 @@ extension LauncherView {
     func togglePickForSelectedResult() {
         guard let selected = actionableSelectedResult() else { return }
         guard selected.kind.isFileOrFolder else {
-            showBanner("Only files or folders can be picked", style: .info, duration: 1.0)
+            showBanner("仅支持多选文件或文件夹", style: .info, duration: 1.0)
             return
         }
         let key = Self.pickedKey(for: selected)
@@ -500,7 +500,7 @@ extension LauncherView {
         pickedKeys.removeAll()
         pickedResultsByKey.removeAll()
         NSPasteboard.general.clearContents()
-        showBanner("Cleared picked items", style: .info, duration: 1.0)
+        showBanner("已清空所选项目", style: .info, duration: 1.0)
     }
 
     func writePickedToPasteboard() {
@@ -510,9 +510,9 @@ extension LauncherView {
         }
         let paths = pickedResults().filter { $0.kind.isFileOrFolder }.map(\.path)
         if writeFilesToPasteboard(paths) {
-            showBanner("Picked \(pickedKeys.count) item(s)", style: .success, duration: 1.0)
+            showBanner("已选择 \(pickedKeys.count) 项", style: .success, duration: 1.0)
         } else {
-            showBanner("Pick failed", style: .error, duration: 1.0)
+            showBanner("选择失败", style: .error, duration: 1.0)
         }
     }
 
@@ -530,9 +530,9 @@ extension LauncherView {
 
         let didWrite = writeFilesToPasteboard([selected.path])
         if didWrite {
-            showBanner("Copied \(selected.kind.rawValue) to pasteboard", style: .success, duration: 1.0)
+            showBanner("已复制到剪贴板", style: .success, duration: 1.0)
         } else {
-            showBanner("Copy failed", style: .error, duration: 1.0)
+            showBanner("复制失败", style: .error, duration: 1.0)
         }
 
         return didWrite

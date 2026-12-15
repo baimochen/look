@@ -60,13 +60,13 @@ final class UpdateChecker: ObservableObject {
 
         guard let current = AppVersion.short else {
             log.debug("Skipping update check: no current version in bundle")
-            if force { statusMessage = "Couldn't read the current version" }
+            if force { statusMessage = "无法读取当前版本" }
             return
         }
 
         isChecking = true
         // Only show inline feedback for user-initiated ("force") checks.
-        statusMessage = force ? "Checking…" : nil
+        statusMessage = force ? "检查中…" : nil
         Task { @MainActor in
             defer { self.isChecking = false }
             await self.performCheck(currentVersion: current, isManual: force)
@@ -109,7 +109,7 @@ final class UpdateChecker: ObservableObject {
             let (data, response) = try await session.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
                 log.debug("Update check non-200 response")
-                if isManual { statusMessage = "Couldn't check for updates" }
+                if isManual { statusMessage = "检查更新失败" }
                 return
             }
 
@@ -119,20 +119,20 @@ final class UpdateChecker: ObservableObject {
                 let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                 let tag = json["tag_name"] as? String
             else {
-                if isManual { statusMessage = "Couldn't check for updates" }
+                if isManual { statusMessage = "检查更新失败" }
                 return
             }
 
             // Ignore drafts/prereleases - only stable updates should nag users.
             if (json["prerelease"] as? Bool) == true || (json["draft"] as? Bool) == true {
-                if isManual { statusMessage = "You're on the latest version (\(currentVersion))" }
+                if isManual { statusMessage = "已是最新版本 (\(currentVersion))" }
                 return
             }
 
             let latest = Self.normalizedVersion(tag)
             guard Self.isVersion(latest, newerThan: Self.normalizedVersion(currentVersion)) else {
                 availableUpdate = nil
-                if isManual { statusMessage = "You're on the latest version (\(currentVersion))" }
+                if isManual { statusMessage = "已是最新版本 (\(currentVersion))" }
                 return
             }
 
@@ -146,7 +146,7 @@ final class UpdateChecker: ObservableObject {
             }
 
             availableUpdate = AvailableUpdate(version: latest, releaseURL: releaseURL)
-            if isManual { statusMessage = "Update available: Look \(latest)" }
+            if isManual { statusMessage = "发现新版本：Look \(latest)" }
             log.info("Update available: \(latest, privacy: .public) (current \(currentVersion, privacy: .public))")
         } catch {
             log.debug("Update check failed: \(error.localizedDescription, privacy: .public)")

@@ -41,10 +41,10 @@ struct AISettingsSection: View {
 
             // Not gated on provider availability - the web answer card and search
             // suggestions work without it; the model tier self-skips when off.
-            Toggle("Enable AI & web answers", isOn: $settings.aiEnabled)
+            Toggle("启用 AI 与网页即时问答", isOn: $settings.aiEnabled)
                 .toggleStyle(.switch)
                 .labelsHidden()
-                .help("Show instant answers and web search suggestions (sends queries to the web; opt-out anytime)")
+                .help("显示即时回答与网页搜索建议（会将查询发送至网络；可随时关闭）")
 
             infoIndicator
 
@@ -54,12 +54,12 @@ struct AISettingsSection: View {
 
     private var providerRow: some View {
         HStack(spacing: 10) {
-            Text("Provider")
+            Text("模型提供方")
                 .frame(width: AppConstants.ThemeUI.labelWidth, alignment: .leading)
                 .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .regular))
                 .foregroundStyle(themeStore.secondaryTextColor())
 
-            Picker("AI provider", selection: $settings.aiProvider) {
+            Picker("模型提供方", selection: $settings.aiProvider) {
                 ForEach(AIProviderKind.allCases) { kind in
                     Text(kind.title).tag(kind)
                 }
@@ -94,15 +94,15 @@ struct AISettingsSection: View {
     /// a policy, and re-asking it would just train people to click through.
     private var remoteContextRow: some View {
         HStack(spacing: 10) {
-            Text("Personal context")
+            Text("个人上下文")
                 .frame(width: AppConstants.ThemeUI.labelWidth, alignment: .leading)
                 .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .regular))
                 .foregroundStyle(themeStore.secondaryTextColor())
-            Toggle("Send to remote model", isOn: $settings.aiAllowRemoteContext)
+            Toggle("发送给远程模型", isOn: $settings.aiAllowRemoteContext)
                 .toggleStyle(.switch)
                 .help(
-                    "This provider is not on your Mac. Off keeps your calendar, "
-                        + "clipboard, and remembered facts out of its prompts.")
+                    "当前提供方不在本机运行。关闭时不会将你的日历、剪贴板和记忆信息放入提示词。"
+                )
             Spacer(minLength: 0)
         }
     }
@@ -116,24 +116,21 @@ struct AISettingsSection: View {
                     : themeStore.secondaryTextColor()
             )
             .contentShape(Rectangle())
-            .accessibilityLabel(Text("AI availability"))
+            .accessibilityLabel(Text("AI 可用状态"))
             .hoverTooltip(tooltip)
     }
 
     private var tooltip: String {
         let base =
-            "Shows instant answers (facts, definitions, weather, currency, "
-            + "crypto, calculations) and web search suggestions for your queries. "
-            + "Powered by free web sources (Wikipedia, DuckDuckGo) plus the "
-            + "selected AI provider where available. Queries are sent to the web "
-            + "while this is on."
+            "为你的查询提供即时回答（百科、词义、天气、汇率、加密货币、计算）和网页搜索建议。"
+            + "由免费网页数据源（Wikipedia、DuckDuckGo）及所选 AI 模型共同支持。开启时查询会发送至网络。"
         let providerName = settings.aiProvider.title
         switch availability {
         case .available:
-            return base + "\n\n\(providerName): Ready."
+            return base + "\n\n\(providerName)：已就绪。"
         case .unavailable(let reason):
-            return base + "\n\n\(providerName): \(reason.userFacingMessage) "
-                + "(Web answers and suggestions still work without it.)"
+            return base + "\n\n\(providerName)：\(reason.userFacingMessage) "
+                + "（未启用模型时，网页即时回答与搜索建议仍可正常使用。）"
         }
     }
 }

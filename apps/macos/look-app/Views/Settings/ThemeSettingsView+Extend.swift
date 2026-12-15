@@ -63,7 +63,7 @@ struct ExtendSettingsTab: View {
                 case .pending:
                     EmptyView()
                 case .unreadable:
-                    Text("Could not read what is installed.")
+                    Text("无法读取已安装的扩展清单。")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                         .foregroundStyle(themeStore.warningColor())
                 case .ready(let inventory):
@@ -100,16 +100,16 @@ struct ExtendSettingsTab: View {
     private func sections(of inventory: Inventory) -> some View {
         let declarations = declarations(of: inventory)
         section(
-            "Installed by apps",
+            "由应用安装",
             "~/.look/connectors",
             declarations.filter(\.fromApp),
-            empty: "No app has installed anything yet."
+            empty: "暂无应用安装任何连接器。"
         )
         section(
-            "Yours",
+            "个人配置",
             "~/.look/sources",
             declarations.filter { !$0.fromApp },
-            empty: "Nothing declared yet."
+            empty: "暂未声明任何扩展源。"
         )
 
         // The installed list is right above, so the browser can tell which
@@ -122,7 +122,7 @@ struct ExtendSettingsTab: View {
         )
 
         if inventory.problems.isEmpty, inventory.blocks.allSatisfy(\.needs.isEmpty) {
-            Text("No problems.")
+            Text("一切正常。")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
         }
@@ -186,12 +186,12 @@ struct ExtendSettingsTab: View {
                 // Nothing parsed means no block to carry the key, so there is
                 // nothing to turn off. Removing it is still the way out.
                 if !declaration.blocks.isEmpty {
-                    pill(declaration.off ? "Turn on" : "Turn off") {
+                    pill(declaration.off ? "启用" : "停用") {
                         setEnabled(declaration, declaration.off)
                     }
                 }
-                pill("Edit") { edit(declaration.file) }
-                pill("Reveal") {
+                pill("编辑") { edit(declaration.file) }
+                pill("显示") {
                     NSWorkspace.shared.activateFileViewerSelecting([
                         URL(fileURLWithPath: declaration.file)
                     ])
@@ -200,7 +200,7 @@ struct ExtendSettingsTab: View {
                 // installed invites that app to write it back on its next
                 // launch, so there the honest verb is off.
                 if !declaration.fromApp {
-                    pill("Remove", themeStore.warningColor()) { remove(declaration) }
+                    pill("移除", themeStore.warningColor()) { remove(declaration) }
                 }
             }
 
@@ -299,7 +299,7 @@ struct ExtendSettingsTab: View {
             guard let outcome, outcome.problems.isEmpty else {
                 failure =
                     outcome?.problems.joined(separator: "\n")
-                    ?? "Could not change \(fileName(file))."
+                    ?? "无法修改 \(fileName(file))。"
                 return
             }
             if outcome.changed {
@@ -317,7 +317,7 @@ struct ExtendSettingsTab: View {
         NSWorkspace.shared.recycle([URL(fileURLWithPath: file)]) { _, error in
             Task { @MainActor in
                 if let error {
-                    failure = "Could not remove \(fileName(file)): \(error.localizedDescription)"
+                    failure = "无法移除 \(fileName(file))：\(error.localizedDescription)"
                     return
                 }
                 NotificationCenter.default.post(name: .lookReloadConfigRequested, object: nil)
@@ -367,11 +367,11 @@ struct ExtendSettingsTab: View {
     /// A connector that is down says why: "not running" alone sends somebody
     /// to a log they cannot reach.
     private func state(of block: InstalledBlock) -> String {
-        if !block.enabled { return "off" }
+        if !block.enabled { return "已停用" }
         guard block.kind == "connect" else { return "" }
-        if block.running { return "running" }
-        guard let last = block.log.last else { return "not running" }
-        return "not running: \(last)"
+        if block.running { return "运行中" }
+        guard let last = block.log.last else { return "未运行" }
+        return "未运行：\(last)"
     }
 
     /// Complaints shown under a row before the list stops being a list.

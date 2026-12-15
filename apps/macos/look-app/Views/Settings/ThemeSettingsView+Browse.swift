@@ -27,15 +27,15 @@ struct LookbookBrowseSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text("Browse lookbook")
+                Text("浏览 Lookbook")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                     .foregroundStyle(themeStore.fontColor())
-                Text("ready-made sources to copy in")
+                Text("可一键导入的现成数据源")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
                 Spacer(minLength: 8)
                 if case .ready = catalog.reading {
-                    TextField("Filter", text: $filter)
+                    TextField("过滤", text: $filter)
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: 160)
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
@@ -44,14 +44,14 @@ struct LookbookBrowseSection: View {
 
             switch catalog.reading {
             case .idle, .loading:
-                Text("Reading the catalog…")
+                Text("正在读取目录…")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
             case .failed(let message):
                 HStack(spacing: 8) {
                     Text(message)
                         .foregroundStyle(themeStore.warningColor())
-                    Button("Try again") { catalog.load() }
+                    Button("重试") { catalog.load() }
                         .buttonStyle(.plain)
                         .foregroundStyle(themeStore.accentColor())
                 }
@@ -59,7 +59,7 @@ struct LookbookBrowseSection: View {
             case .ready(let entries):
                 let shown = matching(entries)
                 if shown.isEmpty {
-                    Text("Nothing matches \u{201C}\(filter)\u{201D}.")
+                    Text("没有匹配“\(filter)”的结果。")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                         .foregroundStyle(themeStore.mutedTextColor())
                 } else {
@@ -106,7 +106,7 @@ struct LookbookBrowseSection: View {
             }
             .buttonStyle(.plain)
             .pointingHandCursor()
-            .help("Open this entry's README on the web")
+            .help("在网页中查看此条目的 README")
         } else {
             Text(entry.name)
                 .foregroundStyle(themeStore.fontColor())
@@ -136,11 +136,11 @@ struct LookbookBrowseSection: View {
                 } else if here {
                     // Still openable: this is how you get back to the form
                     // after deciding the folder you picked was the wrong one.
-                    Button("Reconfigure") { opening = entry }
+                    Button("重新配置") { opening = entry }
                         .buttonStyle(.plain)
                         .foregroundStyle(themeStore.accentColor())
                 } else {
-                    Button("Install") { opening = entry }
+                    Button("安装") { opening = entry }
                         .buttonStyle(.plain)
                         .foregroundStyle(themeStore.accentColor())
                 }
@@ -155,7 +155,7 @@ struct LookbookBrowseSection: View {
             // Said before installing rather than after, which is the whole
             // point of a catalog declaring what its helper scripts run.
             if !absent.isEmpty, !elsewhere {
-                Text("needs \(absent.joined(separator: ", ")), which you do not have")
+                Text("需要 \(absent.joined(separator: ", "))，但本机尚未安装")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                     .foregroundStyle(themeStore.warningColor())
             }
@@ -212,7 +212,7 @@ struct LookbookInstallSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if working {
-                Text("Reading it…")
+                Text("正在读取…")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
             } else if let failure {
@@ -227,8 +227,7 @@ struct LookbookInstallSheet: View {
                         }
                         if !files.scripts.isEmpty {
                             Text(
-                                "Also installs \(files.scripts.map(\.name).joined(separator: ", ")) "
-                                    + "into ~/.look/bin."
+                                "同时会将 \(files.scripts.map(\.name).joined(separator: ", ")) 安装到 ~/.look/bin。"
                             )
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                             .foregroundStyle(themeStore.mutedTextColor())
@@ -240,8 +239,7 @@ struct LookbookInstallSheet: View {
 
             if !replaces.isEmpty {
                 Text(
-                    "Replaces \(replaces.joined(separator: ", ")), overwriting any changes "
-                        + "you made to it."
+                    "将替换 \(replaces.joined(separator: ", "))，并覆盖你此前所做的修改。"
                 )
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                 .foregroundStyle(themeStore.warningColor())
@@ -250,10 +248,10 @@ struct LookbookInstallSheet: View {
 
             HStack(spacing: 8) {
                 Spacer()
-                Button("Cancel") { dismiss() }
+                Button("取消") { dismiss() }
                 // Named for what it does: the second press is the one that
                 // takes somebody's edits away, so it should not say Install.
-                Button(replaces.isEmpty ? "Install" : "Replace") { install() }
+                Button(replaces.isEmpty ? "安装" : "替换") { install() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(files == nil || writing)
             }
@@ -332,7 +330,7 @@ struct LookbookInstallSheet: View {
                 }
 
                 if field.kind == "folder" || field.kind == "file" {
-                    Button("Choose\u{2026}") { choose(file, index, folders: field.kind == "folder") }
+                    Button("选择\u{2026}") { choose(file, index, folders: field.kind == "folder") }
                         .buttonStyle(.plain)
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .medium))
                         .foregroundStyle(themeStore.accentColor())
@@ -410,7 +408,7 @@ struct LookbookInstallSheet: View {
             }.value?.all.sorted() ?? []
 
         guard let fetched = await LookbookCatalog.shared.fetchFiles(for: entry) else {
-            failure = "Could not read \(entry.id) from lookbook."
+            failure = "无法从 Lookbook 读取 \(entry.id)。"
             working = false
             return
         }
@@ -428,7 +426,7 @@ struct LookbookInstallSheet: View {
                     }
                 ).value
             else {
-                failure = "\(file.name) is not a declaration Look can read."
+                failure = "\(file.name) 不是 Look 可读取的声明文件。"
                 working = false
                 return
             }
@@ -456,7 +454,7 @@ struct LookbookInstallSheet: View {
                 EngineBridge.shared.lookbookInstall(filled)
             }.value
             guard let outcome else {
-                failure = "Could not install it."
+                failure = "无法安装。"
                 return
             }
 

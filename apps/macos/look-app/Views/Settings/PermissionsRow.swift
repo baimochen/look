@@ -28,18 +28,18 @@ nonisolated struct PermissionItem: Identifiable {
     static let all: [PermissionItem] = [
         PermissionItem(
             id: .calendar,
-            title: "Calendar",
-            purpose: "Add, move, and join meetings",
+            title: "日历",
+            purpose: "添加、调整日程以及一键加入会议",
             settingsPane: "Privacy_Calendars"),
         PermissionItem(
             id: .reminders,
-            title: "Reminders",
-            purpose: "Add, complete, and snooze reminders",
+            title: "提醒事项",
+            purpose: "添加、完成和推迟提醒事项",
             settingsPane: "Privacy_Reminders"),
         PermissionItem(
             id: .contacts,
-            title: "Contacts",
-            purpose: "Find who to message or FaceTime by name",
+            title: "通讯录",
+            purpose: "输入联系人姓名即可发送信息或发起 FaceTime",
             settingsPane: "Privacy_Contacts"),
     ]
 }
@@ -67,7 +67,7 @@ struct PermissionsRow: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text("Permissions")
+            Text("系统权限")
                 .frame(width: AppConstants.ThemeUI.labelWidth, alignment: .leading)
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .regular))
                 .foregroundStyle(themeStore.secondaryTextColor())
@@ -86,7 +86,7 @@ struct PermissionsRow: View {
             // Offered only while something can still be asked, so it is never a
             // button that silently does nothing.
             if !unanswered.isEmpty {
-                Button(isGranting ? "Asking…" : "Grant all") { grantAll() }
+                Button(isGranting ? "请求中…" : "全部授权") { grantAll() }
                     .buttonStyle(.plain)
                     .disabled(isGranting)
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
@@ -94,7 +94,7 @@ struct PermissionsRow: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(themeStore.controlFillColor(), in: Capsule())
-                    .help("Ask for each remaining permission in turn")
+                    .help("依次请求其余尚未授权的系统权限")
             }
 
             if let problem {
@@ -119,13 +119,13 @@ struct PermissionsRow: View {
     private func helpText(_ item: PermissionItem) -> String {
         switch state(item) {
         case .authorized:
-            return "\(item.purpose). Connected - open System Settings to revoke."
+            return "\(item.purpose)。已连接 - 如需撤销请前往系统设置。"
         case .writeOnly:
-            return "\(item.purpose). Partial access: open System Settings to allow reading too."
+            return "\(item.purpose)。部分权限：请前往系统设置开启读取权限。"
         case .notDetermined:
-            return "\(item.purpose). Click to connect."
+            return "\(item.purpose)。点击进行授权。"
         case .denied, .restricted:
-            return "\(item.purpose). Denied - only System Settings can change it."
+            return "\(item.purpose)。已拒绝 - 只能在系统设置中重新开启。"
         }
     }
 
@@ -190,7 +190,7 @@ struct PermissionsRow: View {
                 return
             }
         }
-        problem = "Could not open System Settings. Privacy & Security > \(pane)."
+        problem = "无法打开系统设置：隐私与安全性 > \(pane)。"
     }
 }
 

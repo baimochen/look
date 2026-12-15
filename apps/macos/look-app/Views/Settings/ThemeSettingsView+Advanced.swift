@@ -10,8 +10,8 @@ extension ThemeSettingsView {
                     VStack(alignment: .leading, spacing: 10) {
                         AISettingsSection(settings: $settings)
 
-                        settingRow("Search Engine") {
-                            Picker("Search Engine", selection: webSearchChoice) {
+                        settingRow("搜索引擎") {
+                            Picker("搜索引擎", selection: webSearchChoice) {
                                 ForEach(WebSearchChoice.allCases) { choice in
                                     Text(choice.title).tag(choice)
                                 }
@@ -39,21 +39,21 @@ extension ThemeSettingsView {
                             .overlay(themeStore.dividerColor())
                             .padding(.vertical, 4)
 
-                        Text("Background")
+                        Text("背景图片")
                             .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                             .foregroundStyle(themeStore.secondaryTextColor())
 
-                        settingRow("Image") {
-                            Button("Choose Image") { selectBackgroundImage() }
+                        settingRow("图片") {
+                            Button("选择图片") { selectBackgroundImage() }
                         } trailing: {
-                            Text(settings.backgroundImagePath ?? "No image selected")
+                            Text(settings.backgroundImagePath ?? "未选择图片")
                                 .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 2), weight: .regular))
                                 .foregroundStyle(themeStore.mutedTextColor())
                                 .lineLimit(1)
                                 .truncationMode(.middle)
 
                             if settings.backgroundImagePath != nil {
-                                Button("Clear") {
+                                Button("清除") {
                                     withAnimation(Motion.Fade.animation) {
                                         themeStore.setBackgroundImage(url: nil)
                                     }
@@ -61,8 +61,8 @@ extension ThemeSettingsView {
                             }
                         }
 
-                        settingRow("Image Layout", hint: settings.backgroundImageMode.detail) {
-                            Picker("Image Layout", selection: $settings.backgroundImageMode) {
+                        settingRow("填充方式", hint: settings.backgroundImageMode.detail) {
+                            Picker("填充方式", selection: $settings.backgroundImageMode) {
                                 ForEach(BackgroundImageMode.allCases) { mode in
                                     Text(mode.title).tag(mode)
                                 }
@@ -71,18 +71,18 @@ extension ThemeSettingsView {
                             .labelsHidden()
                         }
 
-                        LabeledSlider(title: "Image Opacity", value: $settings.backgroundImageOpacity, range: 0...1)
-                        LabeledSlider(title: "Image Blur", value: $settings.backgroundImageBlur, range: 0...30)
+                        LabeledSlider(title: "图片不透明度", value: $settings.backgroundImageOpacity, range: 0...1)
+                        LabeledSlider(title: "图片模糊度", value: $settings.backgroundImageBlur, range: 0...30)
 
                         Divider()
                             .overlay(themeStore.dividerColor())
                             .padding(.vertical, 4)
 
-                        Text("Indexing")
+                        Text("文件索引")
                             .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                             .foregroundStyle(themeStore.secondaryTextColor())
 
-                        settingRow("File Scan Depth", hint: "How many directory levels to index") {
+                        settingRow("扫描深度", hint: "索引遍历的目录层级深度") {
                             TextField("4", text: $fileScanDepthInput)
                                 .textFieldStyle(.roundedBorder)
                                 .onChange(of: fileScanDepthInput) { _, value in
@@ -95,11 +95,11 @@ extension ThemeSettingsView {
                                             fileScanDepthError = nil
                                         } else {
                                             fileScanDepthError =
-                                                "Must be \(AppConstants.FileScan.minDepth)-\(AppConstants.FileScan.maxDepth)"
+                                                "范围需在 \(AppConstants.FileScan.minDepth)-\(AppConstants.FileScan.maxDepth) 之间"
                                         }
                                     }
                                 }
-                                .help("Valid: \(AppConstants.FileScan.minDepth)-\(AppConstants.FileScan.maxDepth)")
+                                .help("有效范围：\(AppConstants.FileScan.minDepth)-\(AppConstants.FileScan.maxDepth)")
                         } trailing: {
                             if let error = fileScanDepthError {
                                 Text(error)
@@ -108,7 +108,7 @@ extension ThemeSettingsView {
                             }
                         }
 
-                        settingRow("File Scan Limit", hint: "Max files indexed per refresh") {
+                        settingRow("扫描数量上限", hint: "每次刷新最多索引的文件数量") {
                             TextField(String(AppConstants.FileScan.defaultLimit), text: $fileScanLimitInput)
                                 .textFieldStyle(.roundedBorder)
                                 .onChange(of: fileScanLimitInput) { _, value in
@@ -121,7 +121,7 @@ extension ThemeSettingsView {
                                             fileScanLimitError = nil
                                         } else {
                                             fileScanLimitError =
-                                                "Must be \(AppConstants.FileScan.minLimit)-\(AppConstants.FileScan.maxLimit)"
+                                                "范围需在 \(AppConstants.FileScan.minLimit)-\(AppConstants.FileScan.maxLimit) 之间"
                                         }
                                     }
                                 }
@@ -134,27 +134,27 @@ extension ThemeSettingsView {
                         }
 
                         settingRow(
-                            "Lazy indexing",
-                            hint: "Refresh index automatically when launcher opens after file/app changes"
+                            "延迟索引",
+                            hint: "当文件或应用变动时，打开启动器自动刷新索引"
                         ) {
                             Toggle("", isOn: $settings.lazyIndexingEnabled).labelsHidden()
                         }
 
-                        settingRow("Extra Scan Dirs", alignment: .top) {
-                            Button("Add Directory") {
+                        settingRow("额外扫描目录", alignment: .top) {
+                            Button("添加目录") {
                                 selectExtraScanDirectory()
                             }
                         } trailing: {
                             VStack(alignment: .leading, spacing: 8) {
                                 if themeStore.extraFileScanRoots.isEmpty {
-                                    Text("No extra scan directories")
+                                    Text("暂无额外扫描目录")
                                         .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 2), weight: .regular))
                                         .foregroundStyle(themeStore.mutedTextColor())
                                 } else {
                                     ScrollView(.horizontal) {
                                         HStack(spacing: 8) {
                                             ForEach(themeStore.extraFileScanRoots, id: \.self) { path in
-                                                RemovablePill(themeStore: themeStore, removeLabel: "Remove \(path)") {
+                                                RemovablePill(themeStore: themeStore, removeLabel: "移除 \(path)") {
                                                     themeStore.removeExtraFileScanRoot(path)
                                                     extraScanDirectoryMessage = nil
                                                 } label: {
@@ -176,21 +176,21 @@ extension ThemeSettingsView {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
 
-                        settingRow("Skip Folders", alignment: .top) {
-                            Button("Add Folder") {
+                        settingRow("忽略文件夹", alignment: .top) {
+                            Button("添加文件夹") {
                                 selectExcludedFolderPath()
                             }
                         } trailing: {
                             VStack(alignment: .leading, spacing: 8) {
                                 if themeStore.excludedFolderPaths.isEmpty {
-                                    Text("No excluded folder paths yet")
+                                    Text("暂无忽略的文件夹路径")
                                         .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 2), weight: .regular))
                                         .foregroundStyle(themeStore.mutedTextColor())
                                 } else {
                                     ScrollView(.horizontal) {
                                         HStack(spacing: 8) {
                                             ForEach(themeStore.excludedFolderPaths, id: \.self) { path in
-                                                RemovablePill(themeStore: themeStore, removeLabel: "Remove \(path)") {
+                                                RemovablePill(themeStore: themeStore, removeLabel: "移除 \(path)") {
                                                     themeStore.removeExcludedFolderPath(path)
                                                 } label: {
                                                     Text(path).lineLimit(1)
@@ -209,15 +209,15 @@ extension ThemeSettingsView {
                             .overlay(themeStore.dividerColor())
                             .padding(.vertical, 4)
 
-                        Text("Privacy & Logs")
+                        Text("隐私与日志")
                             .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                             .foregroundStyle(themeStore.secondaryTextColor())
 
                         settingRow(
-                            "Backend Log Level",
-                            hint: "Error only by default; use Info/Debug for troubleshooting"
+                            "后端日志级别",
+                            hint: "默认仅记录错误；排查问题时可改为 Info 或 Debug"
                         ) {
-                            Picker("Backend Log Level", selection: $settings.backendLogLevel) {
+                            Picker("后端日志级别", selection: $settings.backendLogLevel) {
                                 ForEach(BackendLogLevel.allCases) { level in
                                     Text(level.title).tag(level)
                                 }
@@ -230,11 +230,11 @@ extension ThemeSettingsView {
                             .overlay(themeStore.dividerColor())
                             .padding(.vertical, 4)
 
-                        Text("Startup")
+                        Text("启动")
                             .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                             .foregroundStyle(themeStore.secondaryTextColor())
 
-                        settingRow("Launch at login", hint: "Start look automatically when you sign in") {
+                        settingRow("开机自启动", hint: "登录 macOS 时自动在后台启动 Look") {
                             Toggle("", isOn: $settings.launchAtLogin).labelsHidden()
                         }
 
@@ -242,15 +242,15 @@ extension ThemeSettingsView {
                             .overlay(themeStore.dividerColor())
                             .padding(.vertical, 4)
 
-                        Text("Config file")
+                        Text("配置文件")
                             .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                             .foregroundStyle(themeStore.secondaryTextColor())
 
                         settingRow(
                             nil,
-                            hint: "Regenerate a fresh default config file. Your current file will be replaced."
+                            hint: "重新生成默认配置文件（将覆盖当前配置）。"
                         ) {
-                            Button("Create Fresh Config") {
+                            Button("重建默认配置") {
                                 showFreshConfigConfirm = true
                                 freshConfigMessage = nil
                             }
@@ -308,7 +308,7 @@ extension ThemeSettingsView {
     /// the heading.
     var aboutSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("About")
+            Text("关于")
                 .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .semibold))
                 .foregroundStyle(themeStore.secondaryTextColor())
 
@@ -364,7 +364,7 @@ extension ThemeSettingsView {
 
     static let webSearchURLWidth: CGFloat = 320
     static let webSearchURLExample = "https://search.brave.com/search?q=%s"
-    static let webSearchURLHint = "%s is the query"
+    static let webSearchURLHint = "%s 代表搜索关键词"
 
     /// Custom while the saved value is a URL template, or once it is picked
     /// and the URL is still to be typed.
@@ -433,7 +433,7 @@ extension ThemeSettingsView {
     func runFreshConfigReset() {
         let ok = themeStore.regenerateFreshConfigFile()
         syncIndexingInputsFromSettings()
-        freshConfigMessage = ok ? "Fresh config created" : "Failed to recreate config"
+        freshConfigMessage = ok ? "已重建默认配置" : "重建配置失败"
         if ok {
             NotificationCenter.default.post(name: .lookReloadConfigRequested, object: nil)
         }

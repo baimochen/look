@@ -134,7 +134,7 @@ struct LookupDefinitionPanelView: View {
                     .lineSpacing(CGFloat(themeStore.settings.fontSize * 0.15))
                     .textSelection(.enabled)
             } else if section.failed {
-                Text("No translation")
+                Text("暂无翻译结果")
                     .font(
                         isWebMode
                             ? themeStore.uiFont(
@@ -216,12 +216,12 @@ struct LookupDefinitionPanelView: View {
             if !sense.synonyms.isEmpty || !sense.antonyms.isEmpty {
                 HStack(spacing: 12) {
                     if !sense.synonyms.isEmpty {
-                        Text("Syn: \(sense.synonyms.joined(separator: ", "))")
+                        Text("同义词：\(sense.synonyms.joined(separator: ", "))")
                             .font(.system(size: CGFloat(themeStore.settings.fontSize - 2), design: .serif))
                             .foregroundStyle(themeStore.mutedTextColor())
                     }
                     if !sense.antonyms.isEmpty {
-                        Text("Ant: \(sense.antonyms.joined(separator: ", "))")
+                        Text("反义词：\(sense.antonyms.joined(separator: ", "))")
                             .font(.system(size: CGFloat(themeStore.settings.fontSize - 2), design: .serif))
                             .foregroundStyle(themeStore.mutedTextColor())
                     }
@@ -271,7 +271,7 @@ struct LookupDefinitionPanelView: View {
                 Image(systemName: "safari")
                     .font(.system(size: 14))
 
-                Text("Open in Browser")
+                Text("在浏览器中打开")
                     .font(.system(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
 
                 Spacer(minLength: 0)
@@ -300,7 +300,7 @@ struct LookupDefinitionPanelView: View {
                 Image(systemName: "book.closed")
                     .font(.system(size: 14))
 
-                Text("Open in Dictionary")
+                Text("在词典中打开")
                     .font(.system(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
 
                 Spacer(minLength: 0)

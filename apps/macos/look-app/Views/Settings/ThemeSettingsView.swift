@@ -47,10 +47,10 @@ struct ThemeSettingsView: View {
         // they replace is a row of settings the panel can show instead.
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                tabButton(title: "Appearance", index: 0)
-                tabButton(title: "Advanced", index: 1)
-                tabButton(title: "Shortcuts", index: 2)
-                tabButton(title: "Extend", index: 3)
+                tabButton(title: "外观", index: 0)
+                tabButton(title: "高级", index: 1)
+                tabButton(title: "快捷键", index: 2)
+                tabButton(title: "扩展", index: 3)
             }
 
             Group {
@@ -88,13 +88,13 @@ struct ThemeSettingsView: View {
         .onDisappear {
             removeLocalKeyMonitor()
         }
-        .alert("Create fresh config file?", isPresented: $showFreshConfigConfirm) {
-            Button("Cancel", role: .cancel) {}
-            Button("Create Fresh Config", role: .destructive) {
+        .alert("确定要重建默认配置文件吗？", isPresented: $showFreshConfigConfirm) {
+            Button("取消", role: .cancel) {}
+            Button("重建配置", role: .destructive) {
                 runFreshConfigReset()
             }
         } message: {
-            Text("This will replace your current config file with default values.")
+            Text("这将使用默认值覆盖你当前的配置文件。")
         }
     }
 
@@ -118,12 +118,12 @@ struct ThemeSettingsView: View {
                     )
             }
 
-            Button("Save Config") {
+            Button("保存配置") {
                 applyFileScanDepthInput()
                 applyFileScanLimitInput()
                 applyWebSearchURLInput()
                 let ok = themeStore.saveCurrentConfigToFile()
-                saveMessage = SaveMessage(text: ok ? "Saved" : "Save failed", succeeded: ok)
+                saveMessage = SaveMessage(text: ok ? "已保存" : "保存失败", succeeded: ok)
                 if ok {
                     NotificationCenter.default.post(name: .lookReloadConfigRequested, object: nil)
                 }

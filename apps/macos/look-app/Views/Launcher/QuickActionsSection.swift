@@ -82,7 +82,7 @@ private struct QuickActionControl: View {
 
     private var controlRow: some View {
         HStack(spacing: Layout.contentSpacing) {
-            Text(descriptor.title)
+            Text(QuickActionLocalization.title(for: descriptor.actionId, fallback: descriptor.title))
                 .font(titleFont)
                 .foregroundStyle(themeStore.fontColor())
             Spacer(minLength: 0)
@@ -109,7 +109,7 @@ private struct QuickActionControl: View {
                         keyHint(Layout.toggleKeyHint)
                     }
                 case .button:
-                    Button(descriptor.title) { onRun(.run) }
+                    Button(QuickActionLocalization.title(for: descriptor.actionId, fallback: descriptor.title)) { onRun(.run) }
                         .buttonStyle(.borderless)
                         .font(hintFont)
                 }
@@ -138,13 +138,16 @@ private struct QuickActionControl: View {
     private func infoField(_ field: QuickActionInfoField, _ value: InfoValue) -> some View {
         switch value {
         case .text(let text):
-            statusRow(label: field.label, value: text)
+            statusRow(label: QuickActionLocalization.stateLabel(field.label) ?? field.label, value: text)
         case .unavailable(let reason):
-            statusRow(label: field.label, value: reason)
+            statusRow(label: QuickActionLocalization.stateLabel(field.label) ?? field.label, value: reason)
         case .list(let items):
             // A summary line (e.g. "Status: N connected"), then one row per item.
             VStack(alignment: .leading, spacing: Layout.itemSpacing) {
-                statusRow(label: field.label, value: listSummary(items))
+                statusRow(
+                    label: QuickActionLocalization.stateLabel(field.label) ?? field.label,
+                    value: listSummary(items)
+                )
                 ForEach(items, id: \.self) { item in
                     let isPending = item.id.map(pendingItems.contains) ?? false
                     ListItemRow(
@@ -186,7 +189,7 @@ private struct QuickActionControl: View {
             return "\(items.count)"
         }
         let connected = items.filter { $0.on == true }.count
-        return "\(connected) connected"
+        return "已连接 \(connected) 台"
     }
 
     // MARK: - Helpers

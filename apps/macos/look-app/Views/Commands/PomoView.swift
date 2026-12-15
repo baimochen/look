@@ -324,8 +324,8 @@ struct PomoView: View {
             Image(systemName: "timer")
                 .foregroundStyle(themeStore.accentColor())
             Text(
-                state.activeIndex.map { "Running: \(state.sessions[$0].name)" }
-                    ?? "\(state.sessions.count) sessions planned"
+                state.activeIndex.map { "进行中：\($0 >= 0 ? state.sessions[$0].name : "")" }
+                    ?? "已规划 \(state.sessions.count) 个阶段"
             )
             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .regular))
             .foregroundStyle(themeStore.secondaryTextColor())
@@ -399,7 +399,7 @@ struct PomoView: View {
                 Button {
                     state.skip()
                 } label: {
-                    Text("Skip ▸")
+                    Text("跳过 ▸")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(
@@ -413,7 +413,7 @@ struct PomoView: View {
                 Button {
                     state.reset()
                 } label: {
-                    Text("Reset (R)")
+                    Text("重置 (R)")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(
@@ -438,8 +438,8 @@ struct PomoView: View {
     }
 
     private var toggleLabel: String {
-        if state.activeIndex == nil { return "Start (Space)" }
-        return state.running ? "Pause (Space)" : "Resume (Space)"
+        if state.activeIndex == nil { return "开始 (空格)" }
+        return state.running ? "暂停 (空格)" : "继续 (空格)"
     }
 
     private var toggleColor: Color {
@@ -465,7 +465,7 @@ struct PomoView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: showSessionList ? "chevron.down" : "chevron.right")
-                        Text("Session List (\(state.sessions.count))")
+                        Text("阶段列表 (\(state.sessions.count))")
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                     }
                     .padding(.horizontal, 10).padding(.vertical, 5)
@@ -484,9 +484,9 @@ struct PomoView: View {
                 if showSessionList {
                     Button {
                         state.sessions.append(
-                            PomoSession(type: .focus, durationMinutes: PomoCommand.focusDefaultMinutes, name: "Focus"))
+                            PomoSession(type: .focus, durationMinutes: PomoCommand.focusDefaultMinutes, name: "专注"))
                     } label: {
-                        Text("+ Focus")
+                        Text("+ 专注")
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(
@@ -499,9 +499,9 @@ struct PomoView: View {
 
                     Button {
                         state.sessions.append(
-                            PomoSession(type: .break, durationMinutes: PomoCommand.breakDefaultMinutes, name: "Break"))
+                            PomoSession(type: .break, durationMinutes: PomoCommand.breakDefaultMinutes, name: "休息"))
                     } label: {
-                        Text("+ Break")
+                        Text("+ 休息")
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(
@@ -522,7 +522,7 @@ struct PomoView: View {
 
     private var styleSettingsCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Timer style")
+            Text("计时器样式")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
                 .foregroundStyle(themeStore.mutedTextColor())
             HStack(spacing: 6) {
@@ -608,13 +608,13 @@ struct PomoView: View {
             HStack(spacing: 6) {
                 Image(systemName: "folder")
                     .foregroundStyle(themeStore.mutedTextColor())
-                Text(state.music.folderPath ?? "No folder selected")
+                Text(state.music.folderPath ?? "未选择音乐文件夹")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Spacer(minLength: 0)
-                Button("Choose…") {
+                Button("选择…") {
                     pickMusicFolder()
                 }
                 .buttonStyle(.plain)
@@ -622,7 +622,7 @@ struct PomoView: View {
                 .foregroundStyle(themeStore.accentColor())
 
                 if state.music.hasFolder {
-                    Button("Clear") {
+                    Button("清除") {
                         state.music.clearFolder()
                     }
                     .buttonStyle(.plain)
@@ -638,9 +638,9 @@ struct PomoView: View {
     }
 
     private var musicTrackTitle: String {
-        if !state.music.hasFolder { return "Pick a folder to enable music" }
-        if state.music.tracks.isEmpty { return "(no audio files)" }
-        return state.music.currentTitle ?? "(press play)"
+        if !state.music.hasFolder { return "选择文件夹以开启背景音乐" }
+        if state.music.tracks.isEmpty { return "（无音频文件）" }
+        return state.music.currentTitle ?? "（点击播放）"
     }
 
     private func musicButton(systemName: String, action: @escaping () -> Void) -> some View {

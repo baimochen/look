@@ -47,54 +47,54 @@ extension ThemeSettingsView {
                     .overlay(themeStore.dividerColor())
                     .padding(.vertical, 4)
 
-                sectionHeader("Layout")
+                sectionHeader("布局")
 
-                settingRow("Window", controlWidth: nil) {
+                settingRow("窗口模式", controlWidth: nil) {
                     layoutSegment
                 }
 
                 LabeledSlider(
-                    title: "Inner Gap",
+                    title: "卡片间距",
                     value: $settings.innerGap,
                     range: AppConstants.ThemeUI.innerGapRange
                 )
                 .help(
-                    "i3-style gap between the top row, results list and preview. 0 = flat layout; higher turns each into its own card."
+                    "顶部搜索栏、结果列表与预览面板之间的间距。0 = 一体化平铺；数值越大卡片分离越明显。"
                 )
 
                 LabeledSlider(
-                    title: "Corner Radius",
+                    title: "圆角半径",
                     value: $settings.surfaceRadius,
                     range: AppConstants.ThemeUI.surfaceRadiusRange
                 )
                 .help(
-                    "Corner rounding, shared by every surface: the panel, the top bar, the launchpad tiles and the controls. 0 = square."
+                    "所有界面元素的圆角比例（主面板、顶栏、启动台磁贴与控件）。0 = 直角。"
                 )
 
-                sectionHeader("Tint Color")
+                sectionHeader("底色与透明度")
 
-                LabeledSlider(title: "Red", value: $settings.tintRed, range: 0...1)
-                LabeledSlider(title: "Green", value: $settings.tintGreen, range: 0...1)
-                LabeledSlider(title: "Blue", value: $settings.tintBlue, range: 0...1)
-                LabeledSlider(title: "Tint Opacity", value: $settings.tintOpacity, range: 0...1)
+                LabeledSlider(title: "红色 (R)", value: $settings.tintRed, range: 0...1)
+                LabeledSlider(title: "绿色 (G)", value: $settings.tintGreen, range: 0...1)
+                LabeledSlider(title: "蓝色 (B)", value: $settings.tintBlue, range: 0...1)
+                LabeledSlider(title: "底色不透明度", value: $settings.tintOpacity, range: 0...1)
 
-                sectionHeader("Blur")
+                sectionHeader("背景模糊")
 
                 // Disabled rather than hidden, to keep the value visible.
-                LabeledSlider(title: "Blur Opacity", value: $settings.blurOpacity, range: 0...1)
+                LabeledSlider(title: "模糊不透明度", value: $settings.blurOpacity, range: 0...1)
                     .disabled(settings.blurMaterial.rendersGlass)
                     .opacity(settings.blurMaterial.rendersGlass ? AppConstants.ThemeUI.disabledControlOpacity : 1)
 
-                LabeledSlider(title: "Settings Blur", value: $settings.settingsBlurMultiplier, range: 0.4...1)
-                    .help("How much the backdrop thins while Settings is open.")
+                LabeledSlider(title: "设置页模糊倍率", value: $settings.settingsBlurMultiplier, range: 0.4...1)
+                    .help("打开设置面板时背景模糊减弱的程度。")
 
                 HStack(spacing: 10) {
-                    Text("Blur Style")
+                    Text("模糊材质")
                         .frame(width: AppConstants.ThemeUI.labelWidth, alignment: .leading)
                         .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .regular))
                         .foregroundStyle(themeStore.secondaryTextColor())
 
-                    Picker("Blur Style", selection: $settings.blurMaterial) {
+                    Picker("模糊材质", selection: $settings.blurMaterial) {
                         ForEach(LauncherBlurMaterial.options(including: settings.blurMaterial)) { item in
                             Text(item.pickerTitle).tag(item)
                         }
@@ -108,10 +108,10 @@ extension ThemeSettingsView {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                sectionHeader("Font")
+                sectionHeader("字体")
 
                 HStack(spacing: 10) {
-                    Text("Font Name")
+                    Text("字体名称")
                         .frame(width: AppConstants.ThemeUI.labelWidth, alignment: .leading)
                         .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 1), weight: .regular))
                         .foregroundStyle(themeStore.secondaryTextColor())
@@ -144,7 +144,7 @@ extension ThemeSettingsView {
                         }
                         .frame(width: 220, alignment: .leading)
 
-                    Text("Installed font name")
+                    Text("已安装字体名称")
                         .font(themeStore.uiFont(size: CGFloat(settings.fontSize - 2), weight: .regular))
                         .foregroundStyle(themeStore.mutedTextColor())
                         .lineLimit(1)
@@ -158,22 +158,22 @@ extension ThemeSettingsView {
                 }
                 .zIndex(showsFontSuggestions ? 100 : 1)
 
-                LabeledSlider(title: "Font Size", value: $settings.fontSize, range: 10...28)
+                LabeledSlider(title: "字号", value: $settings.fontSize, range: 10...28)
 
-                sectionHeader("Font Color")
+                sectionHeader("字体颜色")
 
-                LabeledSlider(title: "Text Red", value: $settings.fontRed, range: 0...1)
-                LabeledSlider(title: "Text Green", value: $settings.fontGreen, range: 0...1)
-                LabeledSlider(title: "Text Blue", value: $settings.fontBlue, range: 0...1)
-                LabeledSlider(title: "Text Opacity", value: $settings.fontOpacity, range: 0...1)
+                LabeledSlider(title: "文字红 (R)", value: $settings.fontRed, range: 0...1)
+                LabeledSlider(title: "文字绿 (G)", value: $settings.fontGreen, range: 0...1)
+                LabeledSlider(title: "文字蓝 (B)", value: $settings.fontBlue, range: 0...1)
+                LabeledSlider(title: "文字不透明度", value: $settings.fontOpacity, range: 0...1)
 
-                sectionHeader("Border")
+                sectionHeader("边框")
 
-                LabeledSlider(title: "Border Thick", value: $settings.borderThickness, range: 0...6)
-                LabeledSlider(title: "Border Red", value: $settings.borderRed, range: 0...1)
-                LabeledSlider(title: "Border Green", value: $settings.borderGreen, range: 0...1)
-                LabeledSlider(title: "Border Blue", value: $settings.borderBlue, range: 0...1)
-                LabeledSlider(title: "Border Opacity", value: $settings.borderOpacity, range: 0...1)
+                LabeledSlider(title: "边框粗细", value: $settings.borderThickness, range: 0...6)
+                LabeledSlider(title: "边框红 (R)", value: $settings.borderRed, range: 0...1)
+                LabeledSlider(title: "边框绿 (G)", value: $settings.borderGreen, range: 0...1)
+                LabeledSlider(title: "边框蓝 (B)", value: $settings.borderBlue, range: 0...1)
+                LabeledSlider(title: "边框不透明度", value: $settings.borderOpacity, range: 0...1)
             }
             .onAppear {
                 focusedField = nil
@@ -238,7 +238,7 @@ extension ThemeSettingsView {
                 .stroke(themeStore.dividerColor(), lineWidth: 1)
         )
         .help(
-            "Split shows results beside a preview; Compact is a smaller window with results only. ⌘⇧C switches for this session only, and rings the one in use."
+            "分栏模式在右侧显示预览；紧凑模式仅显示结果列表（窗口更小）。按 ⌘⇧C 可在本次会话临时切换，当前生效布局会带描边提示。"
         )
     }
 
@@ -291,23 +291,23 @@ extension ThemeSettingsView {
         let help: String
     }
 
-    private static let launcherSection = "Launcher"
-    private static let themeLabel = "Theme"
+    private static let launcherSection = "启动器"
+    private static let themeLabel = "主题预设"
     private static let switchGap: CGFloat = 30
     private static let switchLabelGap: CGFloat = 10
     private static let superActionsSwitch = LauncherSwitch(
-        title: "Super Actions", isOn: \.superActionsEnabled,
-        help: "Show the quick-actions launchpad on the empty home screen (⌘ + letter)")
+        title: "超级操作", isOn: \.superActionsEnabled,
+        help: "在空输入首页显示快捷控制面板（⌘ + 字母触发）")
     private static let animationsSwitch = LauncherSwitch(
-        title: "Animations", isOn: \.animationsEnabled,
-        help: "Animate the launcher when it opens and as the selection moves. Off shows every change instantly.")
+        title: "界面动画", isOn: \.animationsEnabled,
+        help: "开启或关闭打开启动器和切换选中项时的动画效果（关闭更省性能）")
     private static let rowDigitsSwitch = LauncherSwitch(
-        title: "Row Digits", isOn: \.rowDigits,
-        help: "Show on each result row the digit that opens it (⌃1-9). Off keeps the chords working.")
+        title: "行号角标", isOn: \.rowDigits,
+        help: "在每行结果图标上显示 ⌃1-9 快捷打开编号（关闭后快捷键仍可用）")
     private static let christmasSwitch = LauncherSwitch(
-        title: "Christmas", isOn: \.christmasDecorations,
+        title: "圣诞装饰", isOn: \.christmasDecorations,
         help:
-            "Falling snow, glowing lights behind the panels, a tree behind the results and a snowman search icon, over any theme."
+            "在任意主题上方显示飘雪、氛围光、圣诞树与雪人搜索图标。"
     )
 
     @ViewBuilder
@@ -335,15 +335,15 @@ extension ThemeSettingsView {
                     }
                 }
                 if snow, settings.christmasDecorations {
-                    Picker("Snow", selection: $settings.christmasSnowAmount) {
+                    Picker("雪量", selection: $settings.christmasSnowAmount) {
                         ForEach(AppConstants.ThemeUI.snowAmounts, id: \.self) { amount in
-                            Text("Snow \(amount.formatted())x").tag(amount)
+                            Text("雪量 \(amount.formatted())x").tag(amount)
                         }
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
                     .fixedSize()
-                    .help("How much snow falls")
+                    .help("调节飘雪密度")
                 }
             }
         }

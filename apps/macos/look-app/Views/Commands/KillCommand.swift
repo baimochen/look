@@ -98,9 +98,9 @@ struct KillCommand {
     static func kill(pid: Int32, name: String, completion: @escaping (String) -> Void) {
         switch ProcessService.kill(pid: pid) {
         case .success:
-            completion("Killed: \(name) (PID: \(pid))")
+            completion("已结束进程：\(name) (PID: \(pid))")
         case .failure(let error):
-            completion("Failed to kill \(name): \(error.message)")
+            completion("无法结束 \(name)：\(error.message)")
         }
     }
 }
@@ -178,7 +178,7 @@ struct KillConfirmationBar: View {
                 .resizable()
                 .frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Kill \(candidate.displayName)?")
+                Text("确认结束 \(candidate.displayName)？")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize), weight: .semibold))
                     .foregroundStyle(themeStore.fontColor())
                 Text(candidate.detail)
@@ -189,7 +189,7 @@ struct KillConfirmationBar: View {
             Button {
                 onConfirm()
             } label: {
-                Text("Y / Yes")
+                Text("Y / 确认")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                     .foregroundStyle(themeStore.onDangerColor())
                     .padding(.horizontal, 12)
@@ -200,7 +200,7 @@ struct KillConfirmationBar: View {
             Button {
                 onCancel()
             } label: {
-                Text("N / No")
+                Text("N / 取消")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                     .foregroundStyle(themeStore.fontColor())
                     .padding(.horizontal, 12)

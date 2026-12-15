@@ -22,12 +22,12 @@ struct WebSuggestionPreviewView: View {
                 .lineLimit(3)
                 .textSelection(.enabled)
 
-            Text("Search the web")
+            Text("网页搜索")
                 .font(themeStore.uiFont(size: fontSize - 1, weight: .semibold))
                 .foregroundStyle(themeStore.mutedTextColor())
 
             HStack(spacing: 6) {
-                Text("Press")
+                Text("按")
                 Text("Enter")
                     .fontWeight(.semibold)
                     .padding(.horizontal, 6)
@@ -35,7 +35,7 @@ struct WebSuggestionPreviewView: View {
                     .background(
                         themeStore.liftColor(opacity: 0.12),
                         in: RoundedRectangle(cornerRadius: themeStore.microRadius, style: .continuous))
-                Text("to search the web")
+                Text("搜索网页")
             }
             .font(themeStore.uiFont(size: fontSize - 2, weight: .regular))
             .foregroundStyle(themeStore.secondaryTextColor())

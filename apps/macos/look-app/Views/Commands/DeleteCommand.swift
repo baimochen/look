@@ -137,9 +137,9 @@ struct EmptyTrashCommand {
             let code = (errorInfo[NSAppleScript.errorNumber] as? Int) ?? 0
             // -1743 = user has not granted (or has denied) Automation permission.
             if code == -1743 {
-                return (nil, "Allow Look to control Finder in System Settings ▸ Privacy ▸ Automation")
+                return (nil, "请在系统设置 ▸ 隐私与安全性 ▸ 自动化 中允许 Look 控制访达")
             }
-            let msg = (errorInfo[NSAppleScript.errorMessage] as? String) ?? "Finder automation failed"
+            let msg = (errorInfo[NSAppleScript.errorMessage] as? String) ?? "访达自动化执行失败"
             return (nil, msg)
         }
         return (result, nil)
@@ -176,7 +176,7 @@ struct ConfirmActionBar: View {
             Button {
                 onConfirm()
             } label: {
-                Text("Y / Yes")
+                Text("Y / 确认")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                     .foregroundStyle(themeStore.onDangerColor())
                     .padding(.horizontal, 12)
@@ -187,7 +187,7 @@ struct ConfirmActionBar: View {
             Button {
                 onCancel()
             } label: {
-                Text("N / No")
+                Text("N / 取消")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                     .foregroundStyle(themeStore.fontColor())
                     .padding(.horizontal, 12)
@@ -218,8 +218,8 @@ struct EmptyTrashConfirmationBar: View {
     var body: some View {
         ConfirmActionBar(
             icon: NSImage(named: NSImage.trashFullName) ?? NSWorkspace.shared.icon(for: .folder),
-            title: "Empty Trash?",
-            detail: DeleteTargetLogic.emptyTrashDetail(itemCount: itemCount),
+            title: "确认清空废纸篓？",
+            detail: "共 \(itemCount) 项 - 将永久删除",
             themeStore: themeStore,
             onConfirm: onConfirm,
             onCancel: onCancel

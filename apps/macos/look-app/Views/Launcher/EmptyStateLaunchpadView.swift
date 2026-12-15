@@ -175,7 +175,8 @@ private struct LaunchpadToggleTile: View {
                     .symbolEffect(.bounce, value: isOn)
                 VStack(alignment: .leading, spacing: 1) {
                     mnemonicText(
-                        model.title,
+                        QuickActionLocalization.tileTitle(
+                            for: model.actionId, mnemonic: model.mnemonic, fallback: model.title),
                         mnemonic: model.mnemonic,
                         font: themeStore.uiFont(size: Const.smallLabelFontSize, weight: .semibold),
                         base: isOn ? themeStore.fontColor() : themeStore.secondaryTextColor(),
@@ -203,8 +204,8 @@ private struct LaunchpadToggleTile: View {
     }
 
     private var stateLabel: String {
-        if isOn { return model.onLabel ?? "On" }
-        return model.offLabel ?? "Off"
+        if isOn { return QuickActionLocalization.stateLabel(model.onLabel) ?? "已开启" }
+        return QuickActionLocalization.stateLabel(model.offLabel) ?? "已关闭"
     }
 
     private var iconName: String {
@@ -240,7 +241,10 @@ private struct LaunchpadInfoTile: View {
     }
 
     private var label: String {
-        (showsUptime ? Const.uptimeLabel : model.title).uppercased()
+        let base = showsUptime
+            ? Const.uptimeLabel
+            : QuickActionLocalization.title(for: model.actionId, fallback: model.title)
+        return base.uppercased()
     }
 
     private var value: String {
@@ -318,7 +322,7 @@ private struct LaunchpadCustomTile: View {
                 .font(.system(size: Const.tileIconFontSize, weight: .medium))
                 .foregroundColor(confirming ? themeStore.dangerColor() : themeStore.accentColor())
             mnemonicText(
-                confirming ? (model.confirm ?? "Confirm?") : model.title,
+                confirming ? (model.confirm ?? "确认？") : model.title,
                 mnemonic: confirming ? nil : model.mnemonic,
                 font: themeStore.uiFont(size: Const.smallLabelFontSize, weight: .semibold),
                 base: confirming ? themeStore.dangerColor() : themeStore.fontColor(),
@@ -351,7 +355,7 @@ private struct LaunchpadCustomTile: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 mnemonicText(
-                    confirming ? (model.confirm?.uppercased() ?? "CONFIRM?") : label,
+                    confirming ? (model.confirm?.uppercased() ?? "确认？") : label,
                     mnemonic: confirming ? nil : model.mnemonic,
                     font: themeStore.uiFont(size: Const.captionFontSize - 1, weight: .medium),
                     base: themeStore.mutedTextColor(),
@@ -423,7 +427,8 @@ private struct LaunchpadWeatherTile: View {
     /// The caption under the temperature: the live condition once known, else
     /// the tile title while the placeholder shows.
     private var caption: String {
-        (weather?.condition ?? model.title).uppercased()
+        let fallback = QuickActionLocalization.title(for: model.actionId, fallback: model.title)
+        return (weather?.condition ?? fallback).uppercased()
     }
 
     var body: some View {
@@ -456,7 +461,7 @@ private struct LaunchpadWeatherTile: View {
     @ViewBuilder
     private func details(_ weather: WeatherSnapshot) -> some View {
         VStack(spacing: 2) {
-            Text("H \(weather.high)   L \(weather.low)")
+            Text("最高 \(weather.high)   最低 \(weather.low)")
                 .foregroundColor(themeStore.secondaryTextColor())
             if let rainChance = weather.rainChance {
                 HStack(spacing: 3) {
@@ -501,7 +506,10 @@ private struct LaunchpadActionTile: View {
                     .font(.system(size: Const.tileIconFontSize, weight: .medium))
                     .foregroundColor(tint)
                 mnemonicText(
-                    confirming ? (model.confirm ?? "Confirm?") : model.title,
+                    confirming
+                        ? QuickActionLocalization.confirmPrompt(for: model.actionId, fallback: model.confirm)
+                        : QuickActionLocalization.tileTitle(
+                            for: model.actionId, mnemonic: model.mnemonic, fallback: model.title),
                     mnemonic: confirming ? nil : model.mnemonic,
                     font: themeStore.uiFont(size: Const.smallLabelFontSize, weight: .semibold),
                     base: confirming ? themeStore.dangerColor() : themeStore.secondaryTextColor(),
@@ -610,7 +618,7 @@ private struct LaunchpadMediaTile: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(themeStore.fontColor())
                     mnemonicText(
-                        isPlaying ? "Pause" : "Play",
+                        isPlaying ? "暂停 (P)" : "播放 (P)",
                         mnemonic: model.mnemonic,
                         font: themeStore.uiFont(size: Const.captionFontSize - 1, weight: .semibold),
                         base: themeStore.secondaryTextColor(),

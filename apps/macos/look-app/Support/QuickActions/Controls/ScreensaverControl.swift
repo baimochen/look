@@ -16,10 +16,10 @@ struct ScreensaverControl: SystemControl {
         let url = URL(fileURLWithPath: Self.enginePath)
         do {
             try await NSWorkspace.shared.openApplication(at: url, configuration: .init())
-            return .ok(banner: "Screensaver")
+            return .ok(banner: "正在启动屏保")
         } catch {
             Self.log.error("screensaver launch failed: \(error.localizedDescription, privacy: .public)")
-            return .failed("Could not start screensaver")
+            return .failed("无法启动屏保")
         }
     }
 }

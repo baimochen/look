@@ -23,7 +23,7 @@ struct ActionResultBar: View {
                 Button {
                     onUndo()
                 } label: {
-                    Text("Undo ⌘Z")
+                    Text("撤销 ⌘Z")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                         .foregroundStyle(themeStore.fontColor())
                         .padding(.horizontal, 12)

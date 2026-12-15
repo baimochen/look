@@ -263,7 +263,7 @@ extension LauncherView {
 
             Spacer(minLength: 0)
 
-            Text("Tab to pick · Enter to attach · Esc to dismiss")
+            Text("Tab 选择 · Enter 附加 · Esc 取消")
                 .font(themeStore.uiFont(size: CGFloat(fontSize - 4), weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor().opacity(0.8))
                 .padding(.horizontal, 8)
@@ -293,7 +293,7 @@ extension LauncherView {
         } else {
             VStack {
                 Spacer(minLength: 0)
-                Text("Tab to preview")
+                Text("按 Tab 预览")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor().opacity(0.7))
                 Spacer(minLength: 0)

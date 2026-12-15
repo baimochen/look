@@ -93,9 +93,10 @@
 				};
 			};
 			buildConfigurationList = CE158B182F80D9AE001BAA87 /* Build configuration list for PBXProject "look-app" */;
-			developmentRegion = en;
+			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				"zh-Hans",
 				en,
 				Base,
 			);

@@ -50,18 +50,18 @@ extension LauncherView {
 
     private static var rowActionCatalog: [RowActionEntry] {
         [
-            RowActionEntry(id: RowAction.open, plain: "Open", chord: "⏎"),
+            RowActionEntry(id: RowAction.open, plain: "打开", chord: "⏎"),
             RowActionEntry(
-                id: RowAction.edit, plain: "Edit", named: "Edit in", chord: "⌘E",
+                id: RowAction.edit, plain: "编辑", named: "用此编辑器打开：", chord: "⌘E",
                 tool: AppConstants.Launcher.Tools.editAction),
             RowActionEntry(
-                id: RowAction.terminal, plain: "Open terminal here", named: "Open in",
+                id: RowAction.terminal, plain: "在此打开终端", named: "在此打开：",
                 chord: "⌘T", tool: AppConstants.Launcher.Tools.terminalAction),
             RowActionEntry(
-                id: RowAction.reveal, plain: "Reveal", named: "Reveal in", chord: "⌘F",
+                id: RowAction.reveal, plain: "在访达中显示", named: "在以下应用中显示：", chord: "⌘F",
                 tool: AppConstants.Launcher.Tools.revealAction,
                 fallbackTool: AppConstants.Launcher.Tools.systemFileManagerName),
-            RowActionEntry(id: RowAction.copyPath, plain: "Copy path", chord: "⌘C"),
+            RowActionEntry(id: RowAction.copyPath, plain: "复制路径", chord: "⌘C"),
         ]
     }
 
@@ -87,15 +87,15 @@ extension LauncherView {
         return entries
     }
 
-    private static let pinTitle = "Pin to bar"
-    private static let unpinTitle = "Unpin from bar"
+    private static let pinTitle = "固定到搜索栏"
+    private static let unpinTitle = "从搜索栏取消固定"
 
     /// A clipboard row's delete, which compact has no side panel to offer.
     var compactPanelDescriptors: [QuickActionDescriptor] {
         guard isCompactLayout else { return [] }
         var entries: [QuickActionDescriptor] = []
         if selectedClipboardResult != nil {
-            entries.append(Self.menuEntry(RowAction.deleteClipboard, title: "Delete from history", chord: "⌘⌫"))
+            entries.append(Self.menuEntry(RowAction.deleteClipboard, title: "从历史记录中删除", chord: "⌘⌫"))
         }
         return entries
     }

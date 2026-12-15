@@ -15,7 +15,7 @@ struct MicControl: SystemControl {
     }
 
     func apply(_ intent: ActionIntent) async -> ActionOutcome {
-        guard let current = await inputVolume() else { return .failed("No microphone") }
+        guard let current = await inputVolume() else { return .failed("未检测到麦克风") }
         let mute: Bool
         switch intent {
         case .toggle: mute = current > 0
@@ -28,15 +28,15 @@ struct MicControl: SystemControl {
     private func mute(current: Int) async -> ActionOutcome {
         // Remember the level so unmute can restore it (input volume 0 loses it).
         UserDefaults.standard.set(current, forKey: Self.restoreKey)
-        guard await setInputVolume(0) else { return .failed("Could not mute mic") }
-        return .ok(banner: "Mic muted")
+        guard await setInputVolume(0) else { return .failed("无法静音麦克风") }
+        return .ok(banner: "麦克风已静音")
     }
 
     private func unmute() async -> ActionOutcome {
         let saved = UserDefaults.standard.integer(forKey: Self.restoreKey)
         let restore = saved > 0 ? saved : Self.defaultRestoreVolume
-        guard await setInputVolume(restore) else { return .failed("Could not unmute mic") }
-        return .ok(banner: "Mic on")
+        guard await setInputVolume(restore) else { return .failed("无法取消麦克风静音") }
+        return .ok(banner: "麦克风已开启")
     }
 
     /// Reads the system input volume (0-100), or nil when there is no input

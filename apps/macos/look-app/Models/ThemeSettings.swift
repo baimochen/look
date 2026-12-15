@@ -12,21 +12,21 @@ enum LauncherBlurMaterial: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .hudWindow: return "High Contrast"
-        case .sidebar: return "Soft"
-        case .menu: return "Balanced"
-        case .underWindowBackground: return "Subtle"
-        case .liquidGlass: return "Liquid Glass"
+        case .hudWindow: return "高对比度"
+        case .sidebar: return "柔和"
+        case .menu: return "均衡"
+        case .underWindowBackground: return "通透"
+        case .liquidGlass: return "液态玻璃"
         }
     }
 
     var detail: String {
         switch self {
-        case .hudWindow: return "Darkest and most readable"
-        case .sidebar: return "Light and gentle blur"
-        case .menu: return "Neutral default look"
-        case .underWindowBackground: return "Most transparent feel"
-        case .liquidGlass: return "Refracts the desktop behind the window"
+        case .hudWindow: return "最深色且最易阅读"
+        case .sidebar: return "柔和轻盈的背景模糊"
+        case .menu: return "中性默认磨砂效果"
+        case .underWindowBackground: return "最透明的视觉质感"
+        case .liquidGlass: return "折射窗口背后的桌面画面"
         }
     }
 
@@ -124,19 +124,19 @@ enum BackgroundImageMode: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .fit: return "Center"
-        case .fill: return "Fill"
-        case .stretch: return "Stretch"
-        case .tile: return "Duplicate"
+        case .fit: return "居中适应"
+        case .fill: return "填充裁剪"
+        case .stretch: return "拉伸铺满"
+        case .tile: return "平铺重复"
         }
     }
 
     var detail: String {
         switch self {
-        case .fit: return "Keep full image visible"
-        case .fill: return "Fill area and crop edges"
-        case .stretch: return "Stretch to full bounds"
-        case .tile: return "Repeat image pattern"
+        case .fit: return "完整显示整张图片"
+        case .fill: return "铺满区域并裁剪边缘"
+        case .stretch: return "拉伸至窗口大小"
+        case .tile: return "重复平铺图像"
         }
     }
 }
@@ -153,7 +153,12 @@ enum LauncherLayout: String, CaseIterable, Codable, Identifiable {
         self.init(rawValue: configValue.lowercased())
     }
 
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .split: return "分栏"
+        case .compact: return "紧凑"
+        }
+    }
 }
 
 /// Which AI backend powers query understanding. On-device Apple Intelligence is
@@ -167,8 +172,8 @@ enum AIProviderKind: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .appleIntelligence: return "Apple Intelligence (on-device)"
-        case .ollama: return "Ollama (local)"
+        case .appleIntelligence: return "Apple 智能 (本机)"
+        case .ollama: return "Ollama (本地)"
         }
     }
 }
@@ -182,9 +187,9 @@ enum BackendLogLevel: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .error: return "Error"
-        case .info: return "Info"
-        case .debug: return "Debug"
+        case .error: return "仅错误 (Error)"
+        case .info: return "信息 (Info)"
+        case .debug: return "调试 (Debug)"
         }
     }
 }
@@ -204,7 +209,7 @@ enum WebSearchChoice: String, CaseIterable, Identifiable {
         case .google: return "Google"
         case .duckduckgo: return "DuckDuckGo"
         case .bing: return "Bing"
-        case .custom: return "Custom"
+        case .custom: return "自定义"
         }
     }
 

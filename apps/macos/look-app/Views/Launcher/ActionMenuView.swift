@@ -103,14 +103,17 @@ struct ActionMenuView: View {
     /// verbs "Turn on Bluetooth" reads as something to do, where a bare
     /// "Bluetooth" reads as a place to go.
     private func title(for descriptor: QuickActionDescriptor) -> String {
-        guard descriptor.control == .toggle else { return descriptor.title }
+        let baseTitle = QuickActionLocalization.title(for: descriptor.actionId, fallback: descriptor.title)
+        guard descriptor.control == .toggle else { return baseTitle }
         switch states[descriptor.actionId] {
         case .on:
-            return descriptor.offLabel ?? descriptor.title
+            let label = QuickActionLocalization.stateLabel(descriptor.offLabel) ?? descriptor.offLabel
+            return label ?? baseTitle
         case .off:
-            return descriptor.onLabel ?? descriptor.title
+            let label = QuickActionLocalization.stateLabel(descriptor.onLabel) ?? descriptor.onLabel
+            return label ?? baseTitle
         default:
-            return descriptor.title
+            return baseTitle
         }
     }
 }

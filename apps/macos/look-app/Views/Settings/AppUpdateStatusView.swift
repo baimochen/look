@@ -25,7 +25,7 @@ struct AppUpdateStatusView: View {
                         .lineLimit(1)
                 }
 
-                pill(updateChecker.isChecking ? "Checking…" : "Check for Updates") {
+                pill(updateChecker.isChecking ? "检查中…" : "检查更新") {
                     updateChecker.checkForUpdates(force: true)
                 }
                 .disabled(updateChecker.isChecking)
@@ -35,19 +35,19 @@ struct AppUpdateStatusView: View {
 
             if let update = updateChecker.availableUpdate {
                 HStack(spacing: 8) {
-                    Text("Update available: Look \(update.version)")
+                    Text("发现新版本：Look \(update.version)")
                         .font(themeStore.uiFont(size: fontSize - 1, weight: .semibold))
                         .foregroundStyle(themeStore.fontColor())
 
-                    pill("Update") { updateChecker.startUpdate() }
-                        .help("Runs '\(UpdateChecker.homebrewUpgradeCommand)' in Terminal")
-                    pill("Notes") { NSWorkspace.shared.open(update.releaseURL) }
-                    pill("Dismiss") { updateChecker.dismissCurrent() }
+                    pill("更新") { updateChecker.startUpdate() }
+                        .help("在终端中运行 '\(UpdateChecker.homebrewUpgradeCommand)'")
+                    pill("更新说明") { NSWorkspace.shared.open(update.releaseURL) }
+                    pill("忽略") { updateChecker.dismissCurrent() }
 
                     Spacer(minLength: 0)
                 }
 
-                Text("Update with: \(UpdateChecker.homebrewUpgradeCommand)")
+                Text("更新命令：\(UpdateChecker.homebrewUpgradeCommand)")
                     .font(themeStore.uiFont(size: fontSize - 2, weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
                     .textSelection(.enabled)

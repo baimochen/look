@@ -93,21 +93,23 @@ struct TodoGroup: Identifiable, Equatable {
                 to: cal.startOfDay(for: date)
             ).day ?? 0
         switch days {
-        case 0: return "Today"
-        case 1: return "Tomorrow"
-        case -1: return "Yesterday"
-        case 2...6: return "In \(days) days"
+        case 0: return "今天"
+        case 1: return "明天"
+        case -1: return "昨天"
+        case 2...6: return "\(days) 天后"
         default: return ""
         }
     }
 
     private static let weekdayFormatter: DateFormatter = {
         let f = DateFormatter()
+        f.locale = Locale(identifier: "zh_CN")
         f.dateFormat = "EEE"
         return f
     }()
     private static let monthDayFormatter: DateFormatter = {
         let f = DateFormatter()
+        f.locale = Locale(identifier: "zh_CN")
         f.dateFormat = "MMM d"
         return f
     }()

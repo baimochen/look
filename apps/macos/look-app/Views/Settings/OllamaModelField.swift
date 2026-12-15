@@ -31,7 +31,7 @@ struct OllamaModelField: View {
                         }
                     }
                 } label: {
-                    Text(model.isEmpty ? "Select a model" : model)
+                    Text(model.isEmpty ? "选择模型" : model)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

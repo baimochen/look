@@ -17,11 +17,11 @@ enum BarSlot: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .running: return "Running Apps"
-        case .pinned: return "Pinned Apps"
-        case .todo: return "Today's Task"
-        case .script: return "Script"
-        case .none: return "Nothing"
+        case .running: return "运行中的应用"
+        case .pinned: return "固定的应用"
+        case .todo: return "今日待办"
+        case .script: return "自定义脚本"
+        case .none: return "不显示"
         }
     }
 

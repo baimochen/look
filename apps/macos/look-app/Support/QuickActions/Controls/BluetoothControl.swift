@@ -75,7 +75,7 @@ struct BluetoothControl: SystemControl {
             }
             return (device.name ?? itemId, device.isConnected())
         }
-        guard let found else { return .failed("Device is no longer available") }
+        guard let found else { return .failed("该设备当前不可用") }
 
         if found.connected {
             let result = await MainActor.run { () -> IOReturn in
@@ -83,15 +83,15 @@ struct BluetoothControl: SystemControl {
                     ?? kIOReturnNoDevice
             }
             return result == kIOReturnSuccess
-                ? .ok(banner: "Disconnected from \(found.name)")
-                : .failed("Failed to disconnect from \(found.name)")
+                ? .ok(banner: "已断开 \(found.name)")
+                : .failed("断开 \(found.name) 失败")
         }
 
         let connector = await BluetoothConnector()
         let status = await connector.connect(address: itemId, timeout: Self.deviceActionTimeout)
         return status == kIOReturnSuccess
-            ? .ok(banner: "Connected to \(found.name)")
-            : .failed("Failed to connect to \(found.name)")
+            ? .ok(banner: "已连接 \(found.name)")
+            : .failed("连接 \(found.name) 失败")
     }
 
     @MainActor
@@ -134,9 +134,9 @@ struct BluetoothControl: SystemControl {
         let settled = await waitForPowerState(target)
         Self.log.debug("bluetooth apply -> target=\(target, privacy: .public) settled=\(settled, privacy: .public)")
         guard settled else {
-            return .failed("Could not turn Bluetooth \(target ? "on" : "off")")
+            return .failed("无法\(target ? "开启" : "关闭")蓝牙")
         }
-        return .ok(banner: "Bluetooth \(target ? "on" : "off")")
+        return .ok(banner: "蓝牙已\(target ? "开启" : "关闭")")
     }
 
     /// Polls the power state until it reaches `target` or the settle timeout.

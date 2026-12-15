@@ -62,7 +62,7 @@ extension LauncherView {
     func handleLookupTranslation(text: String) {
         let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalized.isEmpty else {
-            showBanner("Type text after tw\" to translate", style: .error, duration: 3.2)
+            showBanner("请在 tw\" 后输入要翻译的内容", style: .error, duration: 3.2)
             return
         }
 
@@ -154,7 +154,7 @@ extension LauncherView {
     func handleNetworkTranslation(text: String) {
         let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalized.isEmpty else {
-            showBanner("Type text after t\" to translate", style: .error, duration: 3.2)
+            showBanner("请在 t\" 后输入要翻译的内容", style: .error, duration: 3.2)
             return
         }
 

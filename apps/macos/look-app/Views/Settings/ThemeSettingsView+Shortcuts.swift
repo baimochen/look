@@ -57,7 +57,7 @@ struct ShortcutsSettingsTab: View {
                 conflictNotice
 
                 if visibleGroups.isEmpty {
-                    Text(isSearching ? "No shortcut matches \"\(query)\"" : "Nothing to show")
+                    Text(isSearching ? "没有匹配“\(query)”的快捷键" : "暂无可显示项")
                         .font(font(weight: .regular))
                         .foregroundStyle(themeStore.secondaryTextColor())
                 } else {
@@ -96,26 +96,26 @@ struct ShortcutsSettingsTab: View {
     }
 
     private var searchField: some View {
-        TextField("Search shortcuts", text: $query)
+        TextField("搜索快捷键", text: $query)
             .textFieldStyle(.roundedBorder)
             .font(font(weight: .regular))
     }
 
     private var configurableOnlyCapsule: some View {
         ShortcutFilterCapsule(
-            label: "Configurable",
+            label: "可自定义",
             isSelected: configurableOnly,
             themeStore: themeStore
         ) {
             configurableOnly.toggle()
         }
-        .help("Show only the shortcuts you can rebind")
+        .help("仅显示支持自定义修改的快捷键")
     }
 
     @ViewBuilder
     private var resetAllButton: some View {
         if ShortcutBindingTable.all.contains(where: { shortcuts.resettableDefault($0.shortcut) != nil }) {
-            Button("Reset all") {
+            Button("全部重置") {
                 for definition in ShortcutBindingTable.all {
                     bindings[definition.configKey] = definition.defaults.joined(
                         separator: ShortcutBindings.specSeparator)
@@ -125,7 +125,7 @@ struct ShortcutsSettingsTab: View {
             .font(font(weight: .regular))
             .foregroundStyle(themeStore.secondaryTextColor())
             .pointingHandCursor()
-            .help("Put every in-app shortcut back on its default")
+            .help("将所有应用内快捷键恢复为默认值")
         }
     }
 
@@ -161,7 +161,7 @@ struct ShortcutsSettingsTab: View {
                     Image(systemName: isOpen ? "chevron.down" : "chevron.right")
                     Text(visible.group.title)
                         .font(font(size: themeStore.settings.fontSize, weight: .semibold))
-                    Text("\(count) of \(visible.entries.count) configurable")
+                    Text("共 \(visible.entries.count) 项，\(count) 项可自定义")
                         .font(font(weight: .regular))
                         .foregroundStyle(themeStore.mutedTextColor())
                     Spacer(minLength: 0)
@@ -208,7 +208,7 @@ private struct UnsavedShortcutsNotice: View {
     var body: some View {
         let count = unsavedCount
         if count > 0 {
-            Text("\(count) shortcut change\(count == 1 ? "" : "s") pending. Save Config to apply.")
+            Text("有 \(count) 处快捷键修改尚未保存，点击「保存配置」生效。")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                 .foregroundStyle(themeStore.accentColor())
         }

@@ -75,7 +75,7 @@ struct SpeedTestView: View {
             Image(systemName: "network")
 
             if controller.localAddress == nil && controller.reading?.publicIp == nil {
-                Text("No network")
+                Text("无网络连接")
             }
 
             if let local = controller.localAddress {
@@ -97,7 +97,7 @@ struct SpeedTestView: View {
                 }
                 .buttonStyle(.plain)
                 .pointingHandCursor()
-                .help(revealsPublicAddress ? "Hide the public address (E)" : "Show the public address (E)")
+                .help(revealsPublicAddress ? "隐藏公网 IP (E)" : "显示公网 IP (E)")
             }
         }
         .font(mono(-2))
@@ -124,14 +124,14 @@ struct SpeedTestView: View {
                 .opacity(isCopied ? 0 : 1)
                 .overlay {
                     if isCopied {
-                        Text("copied")
+                        Text("已复制")
                             .foregroundStyle(themeStore.successColor())
                     }
                 }
         }
         .buttonStyle(.plain)
         .pointingHandCursor()
-        .help("Copy the \(kind.rawValue) address")
+        .help("复制 \(kind.rawValue) 地址")
     }
 
     private func copy(_ address: String, as kind: AddressKind) {
@@ -160,17 +160,17 @@ struct SpeedTestView: View {
     private var legend: some View {
         HStack(spacing: Layout.legendSpacing) {
             legendEntry(
-                label: "DOWN",
+                label: "下载",
                 value: controller.reading?.downloadDisplay,
                 color: themeStore.successColor()
             )
             legendEntry(
-                label: "UP",
+                label: "上传",
                 value: controller.reading?.uploadDisplay,
                 color: themeStore.accentColor()
             )
             legendEntry(
-                label: "LATENCY",
+                label: "延迟",
                 value: controller.reading?.latencyDisplay,
                 color: themeStore.warningColor()
             )
@@ -203,7 +203,7 @@ struct SpeedTestView: View {
                 .foregroundStyle(themeStore.secondaryTextColor())
 
             if let reading = controller.reading, !controller.isRunning {
-                Text("\(reading.downloadVerdict) · latency \(reading.latencyVerdict)")
+                Text("\(reading.downloadVerdict) · 延迟 \(reading.latencyVerdict)")
                     .font(mono(-3))
                     .foregroundStyle(themeStore.mutedTextColor())
                     .tracking(1)
@@ -221,12 +221,12 @@ struct SpeedTestView: View {
 
     private var status: String {
         if controller.isRunning {
-            return "Measuring, \(controller.elapsedSeconds)s"
+            return "正在测速，已用时 \(controller.elapsedSeconds) 秒"
         }
         guard let reading = controller.reading else {
-            return "Press R to measure"
+            return "按 R 开始测速"
         }
-        return "Measured \(age(of: reading)), press R to run again"
+        return "测速于 \(age(of: reading))，按 R 重新测速"
     }
 
     /// Anything the controller would still reuse reads as "just now"; the
@@ -241,7 +241,7 @@ struct SpeedTestView: View {
 
     private func age(of reading: SpeedReading) -> String {
         if Date().timeIntervalSince(reading.measuredAt) < SpeedTestDefaults.autoRunFreshness {
-            return "just now"
+            return "刚刚"
         }
         return Self.ageFormatter.localizedString(for: reading.measuredAt, relativeTo: Date())
     }
@@ -249,6 +249,7 @@ struct SpeedTestView: View {
     private static let ageFormatter: RelativeDateTimeFormatter = {
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
+        formatter.locale = Locale(identifier: "zh_CN")
         return formatter
     }()
 }

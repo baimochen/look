@@ -34,7 +34,7 @@ struct FolderPreviewView: View {
     var body: some View {
         if let listing {
             if listing.items.isEmpty {
-                Text("Empty folder")
+                Text("空文件夹")
                     .font(rowFont)
                     .foregroundStyle(themeStore.mutedTextColor())
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -61,7 +61,7 @@ struct FolderPreviewView: View {
                 }
 
                 if listing.truncated {
-                    Text("Showing \(listing.items.count) of \(listing.folderCount + listing.fileCount)")
+                    Text("已显示 \(listing.items.count) / 共 \(listing.folderCount + listing.fileCount) 项")
                         .font(sizeFont)
                         .foregroundStyle(themeStore.mutedTextColor())
                         .padding(.vertical, 6)
@@ -122,9 +122,9 @@ struct TrashSummaryView: View {
 
     private var headline: String {
         switch itemCount {
-        case .none: return "Open in Finder to view contents"
-        case .some(0): return "Trash is empty"
-        case .some(let count): return "\(count) item\(count == 1 ? "" : "s") in Trash"
+        case .none: return "在访达中打开以查看内容"
+        case .some(0): return "废纸篓为空"
+        case .some(let count): return "废纸篓中有 \(count) 项"
         }
     }
 
@@ -138,7 +138,7 @@ struct TrashSummaryView: View {
                     Text(headline)
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .medium))
                         .foregroundStyle(themeStore.fontColor())
-                    Text("⌘D empties the Trash")
+                    Text("按 ⌘D 清空废纸篓")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                         .foregroundStyle(themeStore.mutedTextColor())
                 }

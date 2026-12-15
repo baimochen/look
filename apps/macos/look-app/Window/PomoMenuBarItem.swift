@@ -29,7 +29,7 @@ final class PomoMenuBarItem {
     func install() {
         guard statusItem == nil else { return }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        let image = NSImage(systemSymbolName: "timer", accessibilityDescription: "Pomodoro")
+        let image = NSImage(systemSymbolName: "timer", accessibilityDescription: "番茄钟")
         image?.isTemplate = true
         timerImage = image
         item.button?.image = nil
@@ -46,7 +46,7 @@ final class PomoMenuBarItem {
             queue: .main
         ) { [weak self] note in
             guard let self else { return }
-            let title = note.userInfo?["title"] as? String ?? "Pomodoro"
+            let title = note.userInfo?["title"] as? String ?? "番茄钟"
             let subtitle = note.userInfo?["subtitle"] as? String
             // queue: .main delivers on the main thread, but the closure
             // type is @Sendable so we still need an explicit hop to

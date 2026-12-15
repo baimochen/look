@@ -20,8 +20,11 @@ extension LauncherView {
             }
         case .todo:
             let line = todayLine
+            let displayNote = line.note == BarTodoLine.emptyDay
+                ? "规划今日"
+                : line.note.replacingOccurrences(of: " \(BarTodoLine.allDone)", with: " 已完成")
             BarTextSlotView(
-                lead: line.task, note: line.note, themeStore: themeStore,
+                lead: line.task, note: displayNote, themeStore: themeStore,
                 onTap: openTodo)
         case .script:
             if let line = barSlotService.scriptLine(for: themeStore.barScript) {
@@ -78,13 +81,13 @@ extension LauncherView {
         let style: BannerStyle
         switch themeStore.togglePinnedApp(row.id) {
         case .pinned:
-            (message, style) = ("\(row.title) pinned to the bar", .success)
+            (message, style) = ("已将 \(row.title) 固定到搜索栏", .success)
         case .unpinned:
-            (message, style) = ("\(row.title) unpinned", .info)
+            (message, style) = ("已取消固定 \(row.title)", .info)
         case .full:
-            (message, style) = ("The bar holds \(EngineBridge.maxPinnedApps) apps; unpin one first", .info)
+            (message, style) = ("最多固定 \(EngineBridge.maxPinnedApps) 个应用，请先取消固定其他应用", .info)
         case nil:
-            (message, style) = ("Pin failed: the config could not be written", .error)
+            (message, style) = ("固定失败：无法写入配置文件", .error)
         }
         showBanner(message, style: style, duration: Self.pinBannerDuration)
         refreshQuickActions()

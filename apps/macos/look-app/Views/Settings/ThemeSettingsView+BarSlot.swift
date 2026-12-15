@@ -1,20 +1,20 @@
 import SwiftUI
 
 extension ThemeSettingsView {
-    static let barSlotLabel = "Search Bar"
+    static let barSlotLabel = "搜索栏右侧"
     static let barSlotHelp =
-        "What the right end of the search bar holds. Running and pinned apps answer to ⌘1-9."
-    private static let pinnedLabel = "Pinned Apps"
-    private static let pinnedEmpty = "Pin an app from its row's actions menu (⌘K)"
-    private static let pinnedMissing = "missing"
-    private static let unpinFailed = "Unpin failed"
+        "搜索栏右侧显示的内容。运行中或固定的应用可通过 ⌘1-9 快速切换。"
+    private static let pinnedLabel = "固定的应用"
+    private static let pinnedEmpty = "可在应用行的操作菜单（⌘K）中固定应用"
+    private static let pinnedMissing = "缺失"
+    private static let unpinFailed = "取消固定失败"
     private static let unpinFailedDuration = 1.6
     private static let pinGap: CGFloat = 8
-    private static let barScriptLabel = "Bar Script"
+    private static let barScriptLabel = "搜索栏脚本"
     private static let barScriptUnset =
-        "Set bar_script in ~/.look/config to a command or the path of a script, then reload the config"
-    private static let barScriptPending = "Runs when the launcher opens"
-    private static let barScriptSilent = "Printed nothing"
+        "请在 ~/.look/config 中将 bar_script 设为命令或脚本路径，然后重载配置"
+    private static let barScriptPending = "打开启动器时运行"
+    private static let barScriptSilent = "无输出内容"
     private static let barScriptCommandMaxWidth: CGFloat = 320
 
     var pinnedAppsRow: some View {

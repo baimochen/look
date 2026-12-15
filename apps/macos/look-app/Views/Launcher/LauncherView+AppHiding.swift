@@ -14,7 +14,7 @@ extension LauncherView {
             !selected.path.isEmpty,
             selected.path.hasSuffix(Self.appBundleExtension)
         else {
-            showBanner("Select an app to hide", style: .info, duration: 1.2)
+            showBanner("请选择要隐藏的应用", style: .info, duration: 1.2)
             return true
         }
 
@@ -28,12 +28,12 @@ extension LauncherView {
 
         switch appendAppExcludeName(selected.title) {
         case .writeFailed:
-            showBanner("Failed to update .look/config", style: .error, duration: 1.6)
+            showBanner("更新 .look/config 失败", style: .error, duration: 1.6)
         case .alreadyExcluded:
-            showBanner("\(selected.title) is already hidden", style: .info, duration: 1.6)
+            showBanner("\(selected.title) 已经在隐藏列表中", style: .info, duration: 1.6)
         case .added:
             let reloaded = reloadConfig(
-                successMessage: "Hidden \(selected.title)",
+                successMessage: "已隐藏 \(selected.title)",
                 successStyle: .success,
                 successDuration: 1.2
             )
@@ -41,7 +41,7 @@ extension LauncherView {
             // until next launch. The bare reload error would read as "nothing saved".
             if !reloaded {
                 showBanner(
-                    "Hid \(selected.title) in .look/config, but the reload failed",
+                    "已将 \(selected.title) 写入 .look/config，但重载配置失败",
                     style: .error,
                     duration: 3.0
                 )

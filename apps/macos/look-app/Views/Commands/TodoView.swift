@@ -54,10 +54,10 @@ struct TodoView: View {
             if savedToast || saveFailed {
                 HStack(spacing: 6) {
                     Image(systemName: saveFailed ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                    Text(saveFailed ? "Save failed. Changes are not saved." : "Saved")
+                    Text(saveFailed ? "保存失败，修改尚未写入。" : "已保存")
                     if saveFailed {
                         Button(action: save) {
-                            Text("Retry").underline()
+                            Text("重试").underline()
                         }
                         .buttonStyle(.plain)
                     }
@@ -128,7 +128,7 @@ struct TodoView: View {
             if page == .tasks {
                 SmoothCaretTextField(
                     text: $search,
-                    placeholder: "Search tasks & dates",
+                    placeholder: "搜索任务与日期",
                     isFocused: $searchFocused,
                     themeStore: themeStore,
                     fontSize: 13.5,
@@ -147,7 +147,7 @@ struct TodoView: View {
                     .buttonStyle(.plain)
                 }
             } else {
-                Text("Analytics & trends")
+                Text("统计与趋势")
                     .font(themeStore.uiFont(size: 13.5))
                     .foregroundStyle(themeStore.secondaryTextColor())
                 Spacer(minLength: 0)
@@ -171,7 +171,7 @@ struct TodoView: View {
             Image(systemName: "list.bullet")
                 .font(.system(size: 12))
                 .foregroundStyle(themeStore.mutedTextColor())
-            Text("\(state.todayStat.done)/\(state.todayStat.total) done today")
+            Text("今日已完成 \(state.todayStat.done)/\(state.todayStat.total)")
                 .font(themeStore.uiFont(size: 12))
                 .foregroundStyle(themeStore.mutedTextColor())
 
@@ -193,7 +193,7 @@ struct TodoView: View {
             HStack(spacing: 5) {
                 Image(systemName: "calendar")
                     .font(.system(size: 11))
-                Text(state.canAddDateGroup ? "Add date + \(state.groupsLeft)" : "Add date")
+                Text(state.canAddDateGroup ? "添加日期 + \(state.groupsLeft)" : "添加日期")
                     .font(themeStore.uiFont(size: 12, weight: .medium))
             }
             .foregroundStyle(
@@ -212,8 +212,8 @@ struct TodoView: View {
         .disabled(!state.canAddDateGroup)
         .help(
             state.canAddDateGroup
-                ? "\(state.groupsLeft) upcoming group\(state.groupsLeft == 1 ? "" : "s") left"
-                : "Max \(TodoCommand.dateGroupLimit) upcoming groups")
+                ? "还可添加 \(state.groupsLeft) 个未来日期分组"
+                : "最多支持 \(TodoCommand.dateGroupLimit) 个未来日期分组")
     }
 
     private var saveButton: some View {
@@ -221,7 +221,7 @@ struct TodoView: View {
             HStack(spacing: 5) {
                 Image(systemName: "square.and.arrow.down")
                     .font(.system(size: 11, weight: .semibold))
-                Text("Save")
+                Text("保存")
                     .font(themeStore.uiFont(size: 12, weight: .semibold))
                 if state.dirty {
                     Circle()
@@ -242,8 +242,8 @@ struct TodoView: View {
 
     private var pageToggle: some View {
         HStack(spacing: 2) {
-            toggleSegment(.tasks, label: "Tasks", icon: "list.bullet")
-            toggleSegment(.analytics, label: "Stats", icon: "chart.bar")
+            toggleSegment(.tasks, label: "任务", icon: "list.bullet")
+            toggleSegment(.analytics, label: "统计", icon: "chart.bar")
         }
         .padding(2)
         .background(
@@ -326,7 +326,7 @@ struct TodoTasksPage: View {
                 }
 
                 if filteredGroups.isEmpty {
-                    Text("No tasks match \"\(search)\"")
+                    Text("没有匹配“\(search)”的任务")
                         .font(themeStore.uiFont(size: 12.5))
                         .foregroundStyle(themeStore.mutedTextColor())
                         .frame(maxWidth: .infinity)
@@ -335,7 +335,7 @@ struct TodoTasksPage: View {
 
                 if hiddenOlderDays > 0 {
                     Text(
-                        "\(hiddenOlderDays) older day\(hiddenOlderDays == 1 ? "" : "s") not shown · search to find them"
+                        "另有 \(hiddenOlderDays) 天历史记录未显示 · 搜索可查找"
                     )
                     .font(themeStore.uiFont(size: 11))
                     .foregroundStyle(themeStore.mutedTextColor())
@@ -398,7 +398,7 @@ struct TodoDateGroupCard: View {
             TodoProgressRing(done: group.doneCount, total: group.total, themeStore: themeStore)
 
             HStack(alignment: .firstTextBaseline, spacing: 7) {
-                Text(isToday ? "Today" : group.weekday)
+                Text(isToday ? "今天" : group.weekday)
                     .font(themeStore.uiFont(size: 13, weight: .semibold))
                     .foregroundStyle(isToday ? themeStore.accentColor() : themeStore.fontColor())
                 Text(groupSubLabel)
@@ -409,10 +409,10 @@ struct TodoDateGroupCard: View {
             Spacer(minLength: 0)
 
             if !isPast {
-                TodoGhostButton(themeStore: themeStore, icon: "checklist", help: "Complete all") {
+                TodoGhostButton(themeStore: themeStore, icon: "checklist", help: "全部设为完成") {
                     state.completeAll(group: group.key)
                 }
-                TodoGhostButton(themeStore: themeStore, icon: "trash", help: "Clear all") {
+                TodoGhostButton(themeStore: themeStore, icon: "trash", help: "清空全部任务") {
                     state.clearAll(group: group.key)
                 }
             }
@@ -421,7 +421,7 @@ struct TodoDateGroupCard: View {
 
     private var groupSubLabel: String {
         let rel = group.relative
-        if rel.isEmpty || rel == "Today" { return group.monthDay }
+        if rel.isEmpty || rel == "今天" { return group.monthDay }
         return "\(group.monthDay) · \(rel)"
     }
 
@@ -477,7 +477,7 @@ struct TodoTaskRow: View {
             }
 
             if extended && !editing {
-                Text("EXTENDED")
+                Text("已顺延")
                     .font(.system(size: 9, weight: .semibold, design: .monospaced))
                     .foregroundStyle(themeStore.warningColor())
                     .padding(.horizontal, 6)
@@ -488,7 +488,7 @@ struct TodoTaskRow: View {
             }
 
             if overdue && !editing {
-                Text("OVERDUE")
+                Text("已逾期")
                     .font(.system(size: 9, weight: .semibold, design: .monospaced))
                     .foregroundStyle(themeStore.dangerColor())
                     .padding(.horizontal, 6)
@@ -505,7 +505,7 @@ struct TodoTaskRow: View {
                         .foregroundStyle(themeStore.dangerColor())
                 }
                 .buttonStyle(.plain)
-                .help("Remove task")
+                .help("移除任务")
                 .opacity(hover ? 1 : 0)
             }
         }
@@ -555,7 +555,7 @@ struct TodoAddRow: View {
                     .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [2, 2]))
                     .frame(width: 16, height: 16)
                     .foregroundStyle(themeStore.mutedTextColor())
-                Text("\(limit) unfinished · complete one to add more")
+                Text("已有 \(limit) 项未完成 · 请先完成一项再添加")
                     .font(themeStore.uiFont(size: 11.5))
                     .foregroundStyle(themeStore.mutedTextColor())
                 Spacer(minLength: 0)
@@ -567,7 +567,7 @@ struct TodoAddRow: View {
                 RoundedRectangle(cornerRadius: themeStore.chipRadius, style: .continuous)
                     .strokeBorder(themeStore.accentColor(), lineWidth: 1.5)
                     .frame(width: 16, height: 16)
-                TextField("Task name, then ↵", text: $draft)
+                TextField("输入任务名称并按 ↵", text: $draft)
                     .textFieldStyle(.plain)
                     .focused($focused)
                     .font(themeStore.uiFont(size: 13))
@@ -579,7 +579,7 @@ struct TodoAddRow: View {
                             active = false
                         }
                     }
-                Text("↵ add · esc")
+                Text("↵ 添加 · esc")
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(themeStore.mutedTextColor())
             }
@@ -599,7 +599,7 @@ struct TodoAddRow: View {
                         .frame(width: 16, height: 16)
                         .overlay(Image(systemName: "plus").font(.system(size: 8, weight: .bold)))
                         .foregroundStyle(themeStore.mutedTextColor())
-                    Text("Add task")
+                    Text("添加任务")
                         .font(themeStore.uiFont(size: 13))
                         .foregroundStyle(themeStore.mutedTextColor())
                     Spacer(minLength: 0)
@@ -639,7 +639,7 @@ struct TodoCheckbox: View {
         .buttonStyle(.plain)
         .padding(-4)
         .disabled(!enabled)
-        .help(enabled ? "" : "Past the \(TodoCommand.extensionWindowDays)-day extension window")
+        .help(enabled ? "" : "已超过 \(TodoCommand.extensionWindowDays) 天的顺延窗口期")
     }
 
     private var box: some View {

@@ -67,13 +67,13 @@ struct SearchInputBar: View {
 
     private var placeholderText: String {
         if breadcrumb != nil {
-            return "Filter, or Esc to go back"
+            return "输入过滤，或按 Esc 返回"
         }
         if isCommandMode {
             return activeCommand?.placeholder ?? AppConstants.Launcher.commandModePlaceholder
         }
         if isAIMode {
-            return "Ask, act, or search conversations"
+            return "提问、执行操作或搜索历史对话"
         }
         return themeStore.searchPlaceholder
     }
@@ -106,7 +106,7 @@ struct SearchInputBar: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(themeStore.liftColor(opacity: 0.14), in: Capsule())
-                    .accessibilityLabel("Inside \(breadcrumb)")
+                    .accessibilityLabel("位于 \(breadcrumb)")
             }
             SmoothCaretTextField(
                 text: $text,
@@ -123,7 +123,7 @@ struct SearchInputBar: View {
             // The field's own placeholder is empty, so it would otherwise
             // reach VoiceOver unnamed. A placeholder configured away
             // still leaves the field a name.
-            .accessibilityLabel(placeholderText.isEmpty ? "Search" : placeholderText)
+            .accessibilityLabel(placeholderText.isEmpty ? "搜索" : placeholderText)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .leading) {
                 if text.isEmpty {
@@ -163,7 +163,7 @@ struct SearchInputBar: View {
                         .padding(.vertical, 3)
                         .background(themeStore.selectionFillColor(), in: Capsule())
                 }
-                Button("Exit") { onExitCommandMode() }
+                Button("退出") { onExitCommandMode() }
                     .keyboardShortcut(.escape, modifiers: [.shift])
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .regular))
                     .buttonStyle(.plain)
@@ -438,7 +438,7 @@ struct PickedPillsBar: View {
             }
             Button(action: onOpenAll) {
                 HStack(spacing: Layout.pillSpacing) {
-                    Text("Open all (\(pickedKeys.count))")
+                    Text("全部打开 (\(pickedKeys.count))")
                     Text("⇧↵")
                         .padding(.horizontal, Layout.chordPaddingX)
                         .padding(.vertical, Layout.chordPaddingY)
@@ -454,7 +454,7 @@ struct PickedPillsBar: View {
             .foregroundStyle(themeStore.accentColor())
             .fixedSize()
             Button(action: onClearAll) {
-                Text("Clear").font(font)
+                Text("清空").font(font)
             }
             .buttonStyle(.borderless)
             .foregroundStyle(themeStore.secondaryTextColor())
@@ -465,7 +465,7 @@ struct PickedPillsBar: View {
     }
 
     private func pill(_ result: LauncherResult, key: String) -> some View {
-        RemovablePill(themeStore: themeStore, removeLabel: "Remove \(result.title)") {
+        RemovablePill(themeStore: themeStore, removeLabel: "移除 \(result.title)") {
             onRemove(key)
         } label: {
             Image(nsImage: RowIconCache.icon(forFile: result.path))
@@ -529,7 +529,7 @@ struct HintBar: View {
                     HStack(spacing: 5) {
                         Image(systemName: "checklist")
                             .font(.system(size: CGFloat(themeStore.settings.fontSize - 3)))
-                        Text("Todo \(todo.done)/\(todo.total)")
+                        Text("待办 \(todo.done)/\(todo.total)")
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .semibold))
                             .lineLimit(1)
                             .fixedSize()
@@ -550,7 +550,7 @@ struct HintBar: View {
 
     private func openTasksBubbleContent(_ todo: TodoQuickView) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Unfinished today")
+            Text("今日未完成")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .semibold))
                 .foregroundStyle(themeStore.mutedTextColor())
             ForEach(Array(todo.openTasks.enumerated()), id: \.offset) { _, name in
@@ -574,20 +574,20 @@ struct ClipboardEmptyStateCopy {
 
     static let text = ClipboardEmptyStateCopy(
         symbol: "doc.on.clipboard",
-        title: "Clipboard History",
-        headline: "No clipboard items yet",
-        detail: "Copy any text, then search with c\"word to find it here.",
+        title: "剪贴板历史",
+        headline: "暂无剪贴板记录",
+        detail: "复制任意文本后，可在此输入 c\"关键词 进行搜索。",
         tips:
-            "• Type c\" to list latest 10 clips\n• Type c\"mail to filter\n• Press Enter to copy selected item"
+            "• 输入 c\" 列出最近 10 条记录\n• 输入 c\"mail 按关键词过滤\n• 按 Enter 复制选中的记录"
     )
 
     static let images = ClipboardEmptyStateCopy(
         symbol: "photo.on.rectangle",
-        title: "Copied Images",
-        headline: "No images copied yet",
-        detail: "Copy a picture or an image file, then find it here with ci\"name.",
+        title: "已复制的图片",
+        headline: "暂无图片剪贴板记录",
+        detail: "复制图片或图片文件后，可在此输入 ci\"名称 查找。",
         tips:
-            "• Type ci\" to list the latest images\n• Type ci\"logo to filter by name\n• Press Enter to copy the selected image"
+            "• 输入 ci\" 列出最近复制的图片\n• 输入 ci\"logo 按名称过滤\n• 按 Enter 复制选中的图片"
     )
 }
 
@@ -651,7 +651,7 @@ struct ClipboardEmptyHelpView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("How to use")
+            Text("使用说明")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize), weight: .semibold))
                 .foregroundStyle(themeStore.fontColor())
             Text(copy.tips)
@@ -673,16 +673,16 @@ struct RecentEmptyStateView: View {
             HStack(spacing: 8) {
                 Image(systemName: "clock.arrow.circlepath")
                     .foregroundStyle(themeStore.accentColor())
-                Text("Recent files & folders")
+                Text("最近文件与文件夹")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize + 1), weight: .semibold))
             }
 
-            Text("Nothing recent yet")
+            Text("暂无最近记录")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize), weight: .medium))
                 .foregroundStyle(themeStore.secondaryTextColor())
 
             Text(
-                "Open files/folders through Look, or download/create some - newest activity shows here. Type rc\"word to filter."
+                "通过 Look 打开文件/文件夹，或近期新建/下载的项目会显示在这里。输入 rc\"关键词 可进行过滤。"
             )
             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .regular))
             .foregroundStyle(themeStore.secondaryTextColor())
@@ -756,7 +756,7 @@ struct LauncherHelpScreenView: View {
 }
 
 private enum LauncherHelpContent {
-    static let title = "Help"
-    static let closeHint = "Cmd+H to close"
-    static let subtitle = "Quick guide for app list, clipboard search, and command flow."
+    static let title = "帮助"
+    static let closeHint = "按 Cmd+H 关闭"
+    static let subtitle = "应用检索、剪贴板搜索、AI 对话与命令模式快捷键指南。"
 }

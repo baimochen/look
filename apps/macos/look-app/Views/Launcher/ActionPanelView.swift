@@ -35,7 +35,7 @@ struct ActionPanelView: View {
     @ViewBuilder
     private func actionRow(_ descriptor: QuickActionDescriptor, isFocused: Bool) -> some View {
         HStack(spacing: 10) {
-            Text(descriptor.title)
+            Text(QuickActionLocalization.title(for: descriptor.actionId, fallback: descriptor.title))
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize), weight: .medium))
                 .foregroundStyle(themeStore.fontColor())
             Spacer(minLength: 0)
@@ -59,9 +59,9 @@ struct ActionPanelView: View {
     private func stateBadge(for descriptor: QuickActionDescriptor) -> some View {
         switch states[descriptor.actionId] {
         case .on:
-            pill(descriptor.onLabel ?? "On", on: true)
+            pill(QuickActionLocalization.stateLabel(descriptor.onLabel) ?? "已开启", on: true)
         case .off:
-            pill(descriptor.offLabel ?? "Off", on: false)
+            pill(QuickActionLocalization.stateLabel(descriptor.offLabel) ?? "已关闭", on: false)
         case .value(let text):
             pill(text, on: false)
         case .unavailable(let reason):

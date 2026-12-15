@@ -31,7 +31,7 @@ enum BuiltinThemePreset: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .custom: return "Custom"
+        case .custom: return "自定义"
         case .catppuccin: return "Catppuccin"
         case .tokyoNight: return "Tokyo Night"
         case .rosePine: return "Rose Pine"

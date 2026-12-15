@@ -40,3 +40,55 @@ struct QuickActionDescriptor: Decodable, Equatable, Identifiable {
 
     var id: String { actionId }
 }
+
+/// Maps platform-neutral Quick Action / Launchpad strings from `core/qactions`
+/// into Simplified Chinese for the macOS shell without breaking core Rust tests.
+enum QuickActionLocalization {
+    static func title(for actionId: String, fallback: String) -> String {
+        switch actionId {
+        case "bluetooth": return "蓝牙"
+        case "wifi": return "Wi-Fi"
+        case "theme": return "主题"
+        case "keepawake": return "防休眠"
+        case "screensaver": return "屏保"
+        case "mic": return "麦克风"
+        case "restart": return "重启"
+        case "shutdown": return "关机"
+        case "battery": return "电池"
+        case "weather": return "天气"
+        default: return fallback
+        }
+    }
+
+    /// Launchpad tile title keeping the mnemonic character so `mnemonicText` can
+    /// still highlight the `⌘<key>` shortcut letter.
+    static func tileTitle(for actionId: String, mnemonic: Character?, fallback: String) -> String {
+        let base = title(for: actionId, fallback: fallback)
+        guard let mnemonic else { return base }
+        if base.range(of: String(mnemonic), options: [.caseInsensitive]) != nil {
+            return base
+        }
+        return "\(base) (\(mnemonic))"
+    }
+
+    static func stateLabel(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        switch raw.lowercased() {
+        case "on": return "已开启"
+        case "off": return "已关闭"
+        case "dark": return "深色"
+        case "light": return "浅色"
+        case "muted": return "已静音"
+        case "status": return "状态"
+        default: return raw
+        }
+    }
+
+    static func confirmPrompt(for actionId: String, fallback: String?) -> String {
+        switch actionId {
+        case "restart": return "确认重启？"
+        case "shutdown": return "确认关机？"
+        default: return fallback ?? "确认执行？"
+        }
+    }
+}

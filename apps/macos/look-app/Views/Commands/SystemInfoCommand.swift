@@ -90,7 +90,7 @@ nonisolated enum SystemInfoCommand {
     // previous CPU sample so we don't need shared mutable state.
     static func snapshot(previousCPULoad: host_cpu_load_info?) -> Snapshot {
         var items: [SystemInfoItem] = []
-        items.append(SystemInfoItem(label: "", value: "System Info", isHeader: true))
+        items.append(SystemInfoItem(label: "", value: "系统信息", isHeader: true))
         items.append(contentsOf: getSystemOverviewItems())
         items.append(contentsOf: getMemoryItems())
 
@@ -129,7 +129,7 @@ nonisolated enum SystemInfoCommand {
         let osVersion = ProcessInfo.processInfo.operatingSystemVersion
         let osName = getMacOSName(osVersion: osVersion)
         return [
-            SystemInfoItem(label: "Model", value: model, isHeader: false),
+            SystemInfoItem(label: "型号", value: model, isHeader: false),
             SystemInfoItem(
                 label: "macOS",
                 value: "\(osName) \(osVersion.majorVersion).\(osVersion.minorVersion).\(osVersion.patchVersion)",
@@ -195,10 +195,10 @@ nonisolated enum SystemInfoCommand {
         }
 
         return [
-            SystemInfoItem(label: "", value: "Memory", isHeader: true),
-            SystemInfoItem(label: "Total", value: String(format: "%.1f GB", physicalGB), isHeader: false),
-            SystemInfoItem(label: "Used", value: String(format: "%.0f MB", usedMB), isHeader: false),
-            SystemInfoItem(label: "Cached", value: String(format: "%.0f MB", cachedMB), isHeader: false),
+            SystemInfoItem(label: "", value: "内存", isHeader: true),
+            SystemInfoItem(label: "总容量", value: String(format: "%.1f GB", physicalGB), isHeader: false),
+            SystemInfoItem(label: "已使用", value: String(format: "%.0f MB", usedMB), isHeader: false),
+            SystemInfoItem(label: "缓存", value: String(format: "%.0f MB", cachedMB), isHeader: false),
         ]
     }
 
@@ -228,10 +228,10 @@ nonisolated enum SystemInfoCommand {
         let usage = formatCPUUsage(current: currentLoad, previous: previousLoad)
 
         return [
-            SystemInfoItem(label: "", value: "CPU", isHeader: true),
-            SystemInfoItem(label: "Chip", value: cpuBrand, isHeader: false),
-            SystemInfoItem(label: "Cores", value: "\(cpuCores) (\(cpuCount) logical)", isHeader: false),
-            SystemInfoItem(label: "Usage", value: "\(usage)%", isHeader: false),
+            SystemInfoItem(label: "", value: "处理器", isHeader: true),
+            SystemInfoItem(label: "芯片", value: cpuBrand, isHeader: false),
+            SystemInfoItem(label: "核心", value: "\(cpuCores) 核（\(cpuCount) 逻辑核）", isHeader: false),
+            SystemInfoItem(label: "占用率", value: "\(usage)%", isHeader: false),
         ]
     }
 
@@ -281,13 +281,13 @@ nonisolated enum SystemInfoCommand {
                 type == kIOPSInternalBatteryType as String
             else { continue }
 
-            var items: [SystemInfoItem] = [SystemInfoItem(label: "", value: "Battery", isHeader: true)]
+            var items: [SystemInfoItem] = [SystemInfoItem(label: "", value: "电池", isHeader: true)]
 
             if let current = desc[kIOPSCurrentCapacityKey as String] as? Int,
                 let maxCap = desc[kIOPSMaxCapacityKey as String] as? Int, maxCap > 0
             {
                 let pct = Int(Double(current) / Double(maxCap) * 100)
-                items.append(SystemInfoItem(label: "Charge", value: "\(pct)%", isHeader: false))
+                items.append(SystemInfoItem(label: "电量", value: "\(pct)%", isHeader: false))
             }
 
             let status: String
@@ -295,15 +295,15 @@ nonisolated enum SystemInfoCommand {
             let isCharged = desc[kIOPSIsChargedKey as String] as? Bool ?? false
             let powerState = desc[kIOPSPowerSourceStateKey as String] as? String ?? ""
             if isCharged {
-                status = "Charged"
+                status = "已充满"
             } else if isCharging {
-                status = "Charging"
+                status = "充电中"
             } else if powerState == kIOPSACPowerValue as String {
-                status = "AC"
+                status = "电源供电"
             } else {
-                status = "Discharging"
+                status = "使用电池"
             }
-            items.append(SystemInfoItem(label: "Status", value: status, isHeader: false))
+            items.append(SystemInfoItem(label: "状态", value: status, isHeader: false))
 
             return items
         }
@@ -313,13 +313,13 @@ nonisolated enum SystemInfoCommand {
 
     private static func getUptimeItems() -> [SystemInfoItem] {
         return [
-            SystemInfoItem(label: "", value: "Uptime", isHeader: true),
-            SystemInfoItem(label: "Time", value: SystemUptime.formattedShort(), isHeader: false),
+            SystemInfoItem(label: "", value: "运行时间", isHeader: true),
+            SystemInfoItem(label: "已开机", value: SystemUptime.formattedShort(), isHeader: false),
         ]
     }
 
     private static func getDiskItems() -> [SystemInfoItem] {
-        var items: [SystemInfoItem] = [SystemInfoItem(label: "", value: "Disk", isHeader: true)]
+        var items: [SystemInfoItem] = [SystemInfoItem(label: "", value: "磁盘", isHeader: true)]
 
         let fileManager = FileManager.default
         guard

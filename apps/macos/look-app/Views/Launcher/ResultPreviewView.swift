@@ -139,12 +139,12 @@ struct ResultPreviewView: View {
     private func folderCountText(_ listing: FolderListing) -> String? {
         var parts: [String] = []
         if listing.folderCount > 0 {
-            parts.append("\(listing.folderCount) folder\(listing.folderCount == 1 ? "" : "s")")
+            parts.append("\(listing.folderCount) 个文件夹")
         }
         if listing.fileCount > 0 {
-            parts.append("\(listing.fileCount) file\(listing.fileCount == 1 ? "" : "s")")
+            parts.append("\(listing.fileCount) 个文件")
         }
-        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+        return parts.isEmpty ? nil : parts.joined(separator: "，")
     }
 
     private static let modifiedDateFormatter: DateFormatter = {
@@ -208,8 +208,8 @@ struct ResultPreviewView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 hintRow(key: "↵", text: look.verb)
-                hintRow(key: "⌘Z", text: "Undo after it runs")
-                hintRow(key: "Esc", text: "Dismiss")
+                hintRow(key: "⌘Z", text: "执行后可撤销")
+                hintRow(key: "Esc", text: "取消")
             }
             .padding(.top, 6)
 
@@ -271,7 +271,7 @@ struct ResultPreviewView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 hintRow(key: "↵", text: openHint(url))
-                hintRow(key: "Esc", text: "Dismiss")
+                hintRow(key: "Esc", text: "取消")
             }
             .padding(.top, 6)
 
@@ -295,10 +295,10 @@ struct ResultPreviewView: View {
     /// What Enter will actually do, in the words of the destination.
     private func openHint(_ url: String) -> String {
         let lower = url.lowercased()
-        if lower.hasPrefix("sms:") || lower.hasPrefix("imessage:") { return "Open Messages" }
-        if lower.hasPrefix("tel:") { return "Call through your iPhone" }
-        if lower.hasPrefix("facetime") { return "Start the FaceTime call" }
-        return "Join the meeting"
+        if lower.hasPrefix("sms:") || lower.hasPrefix("imessage:") { return "打开信息" }
+        if lower.hasPrefix("tel:") { return "通过 iPhone 拨打电话" }
+        if lower.hasPrefix("facetime") { return "发起 FaceTime 通话" }
+        return "加入会议"
     }
 
     private func hintRow(key: String, text: String) -> some View {
@@ -341,7 +341,7 @@ struct ResultPreviewView: View {
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize), weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
 
-            Text("Press \(AppConstants.Launcher.Calc.enterToCopyHint)")
+            Text(AppConstants.Launcher.Calc.enterToCopyHint)
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                 .foregroundStyle(themeStore.secondaryTextColor())
 
@@ -447,7 +447,7 @@ struct ResultPreviewView: View {
                             if result.kind == .folder {
                                 if isTrash {
                                     if let trashItemCount {
-                                        Text("\(trashItemCount) item\(trashItemCount == 1 ? "" : "s")")
+                                        Text("\(trashItemCount) 项")
                                             .font(
                                                 themeStore.uiFont(
                                                     size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular)
@@ -499,7 +499,7 @@ struct ResultPreviewView: View {
                         }
 
                         if let version = info.version {
-                            InfoRow(label: "Version", value: version)
+                            InfoRow(label: "版本", value: version)
                         }
 
                         // Settings panes have a URL-scheme "path" and a meaningless file
@@ -507,10 +507,10 @@ struct ResultPreviewView: View {
                         if !isSetting {
                             // Middle truncation, so the one line keeps both the root it
                             // starts from and the name it ends at.
-                            InfoRow(label: "Path", value: result.path, truncation: .middle)
+                            InfoRow(label: "路径", value: result.path, truncation: .middle)
 
                             if let modified = info.modified {
-                                InfoRow(label: "Modified", value: modified)
+                                InfoRow(label: "修改时间", value: modified)
                             }
                         }
 
@@ -613,7 +613,7 @@ struct ResultPreviewView: View {
             controlsSection
 
             if !blockSteps.isEmpty {
-                Text("Enter runs")
+                Text("按 Enter 执行")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .medium))
                     .foregroundStyle(themeStore.secondaryTextColor())
             }
@@ -640,7 +640,7 @@ struct ResultPreviewView: View {
                     } else if blockHasPreview {
                         // Blank space reads as broken, and the command is
                         // allowed to take seconds.
-                        Text("Running…")
+                        Text("运行中…")
                             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                             .foregroundStyle(themeStore.mutedTextColor())
                     }
@@ -652,14 +652,14 @@ struct ResultPreviewView: View {
             if let file = blockFile {
                 Divider().overlay(themeStore.secondaryTextColor().opacity(0.2))
                 InfoRow(
-                    label: "Declared in",
+                    label: "声明于",
                     value: (file as NSString).abbreviatingWithTildeInPath,
                     truncation: .middle)
                 // A row that names its own path reveals that, like every other
                 // row with one, so the chord belongs to the declaration only
                 // when the row has nothing of its own to point at.
                 if result.path.isEmpty {
-                    hintRow(key: "⌘F", text: "Reveal that file")
+                    hintRow(key: "⌘F", text: "在访达中显示该文件")
                 }
             }
         }
@@ -733,7 +733,7 @@ struct ResultPreviewView: View {
             .textSelection(.enabled)
             .frame(maxWidth: .infinity, alignment: .leading)
         if shown.dropped > 0 {
-            Text("… \(shown.dropped) more lines")
+            Text("… 还有 \(shown.dropped) 行")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .regular))
                 .foregroundStyle(themeStore.mutedTextColor())
         }
@@ -819,7 +819,7 @@ struct ResultPreviewView: View {
                 Button {
                     onDeleteClipboard()
                 } label: {
-                    Label("Delete", systemImage: "trash")
+                    Label("删除", systemImage: "trash")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .semibold))
                         .foregroundStyle(themeStore.onDangerColor())
                         .padding(.horizontal, 8)
@@ -833,25 +833,25 @@ struct ResultPreviewView: View {
 
     private var clipboardPreview: some View {
         let content = result.clipboardContent ?? ""
-        let capturedAt = result.clipboardCapturedAt.map { Self.clipboardDateFormatter.string(from: $0) } ?? "Unknown"
+        let capturedAt = result.clipboardCapturedAt.map { Self.clipboardDateFormatter.string(from: $0) } ?? "未知"
         let characterCount = result.clipboardCharacterCount ?? content.count
         let lineCount = result.clipboardLineCount ?? max(1, content.split(whereSeparator: \.isNewline).count)
         let previewFont = themeStore.monoNSFont(size: CGFloat(themeStore.settings.fontSize - 2))
 
         return VStack(alignment: .leading, spacing: 10) {
-            clipboardPreviewHeader(icon: clipboardIcon, title: "Clipboard item")
+            clipboardPreviewHeader(icon: clipboardIcon, title: "剪贴板记录")
 
             HStack(spacing: 8) {
                 KindBadge(kind: "clipboard")
-                Text("\(characterCount) chars")
+                Text("\(characterCount) 字符")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                     .foregroundStyle(themeStore.secondaryTextColor())
-                Text("\(lineCount) lines")
+                Text("\(lineCount) 行")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                     .foregroundStyle(themeStore.secondaryTextColor())
             }
 
-            Text("Preview")
+            Text("预览")
                 .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .medium))
                 .foregroundStyle(themeStore.mutedTextColor())
 
@@ -866,7 +866,7 @@ struct ResultPreviewView: View {
                 themeStore.controlFillColor(),
                 in: RoundedRectangle(cornerRadius: themeStore.controlRadius, style: .continuous))
 
-            InfoRow(label: "Captured", value: capturedAt)
+            InfoRow(label: "记录时间", value: capturedAt)
 
             Spacer(minLength: 0)
         }
@@ -880,7 +880,7 @@ struct ResultPreviewView: View {
     private var clipboardImagePreview: some View {
         let capturedAt =
             result.clipboardCapturedAt.map { Self.clipboardDateFormatter.string(from: $0) }
-            ?? "Unknown"
+            ?? "未知"
         let image = result.clipboardImagePath.flatMap { NSImage(contentsOfFile: $0) }
         let pixelSize = result.clipboardImagePixelSize
 
@@ -910,13 +910,13 @@ struct ResultPreviewView: View {
                         themeStore.controlFillColor(),
                         in: RoundedRectangle(cornerRadius: themeStore.controlRadius, style: .continuous))
             } else {
-                Text("The image is no longer on disk")
+                Text("该图片已不在磁盘上")
                     .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 1), weight: .regular))
                     .foregroundStyle(themeStore.mutedTextColor())
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
-            InfoRow(label: "Captured", value: capturedAt)
+            InfoRow(label: "记录时间", value: capturedAt)
         }
         .padding(12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -941,12 +941,12 @@ struct ResultPreviewView: View {
         if let processCPU {
             return String(format: "%.1f%%", processCPU)
         }
-        return isMeasuringProcessCPU ? "Measuring…" : "Press Enter to measure"
+        return isMeasuringProcessCPU ? "测量中…" : "按 Enter 测量"
     }
 
     private var portsText: String {
         let ports = result.processPorts ?? []
-        return ports.isEmpty ? "None" : ports.map { ":\($0)" }.joined(separator: "  ")
+        return ports.isEmpty ? "无" : ports.map { ":\($0)" }.joined(separator: "  ")
     }
 
     private var processPreview: some View {
@@ -980,7 +980,7 @@ struct ResultPreviewView: View {
             // Command line (argv).
             if let detail = processDetail, !detail.cmdline.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Command")
+                    Text("命令行")
                         .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 2), weight: .regular))
                         .foregroundStyle(themeStore.mutedTextColor())
                     Text(detail.cmdline)
@@ -992,18 +992,18 @@ struct ResultPreviewView: View {
             }
 
             if let detail = processDetail {
-                InfoRow(label: "Memory", value: formatFileSize(Int64(detail.memoryKB) * 1024))
+                InfoRow(label: "内存", value: formatFileSize(Int64(detail.memoryKB) * 1024))
                 if !detail.user.isEmpty {
-                    InfoRow(label: "User", value: detail.user)
+                    InfoRow(label: "用户", value: detail.user)
                 }
-                InfoRow(label: "Parent PID", value: String(detail.ppid))
+                InfoRow(label: "父进程 PID", value: String(detail.ppid))
                 if let start = detail.startEpoch {
-                    InfoRow(label: "Started", value: formattedStart(start))
+                    InfoRow(label: "启动时间", value: formattedStart(start))
                 }
             }
 
             InfoRow(label: "CPU", value: cpuValueText)
-            InfoRow(label: "Ports", value: portsText)
+            InfoRow(label: "端口", value: portsText)
 
             Spacer(minLength: 0)
         }
@@ -1041,8 +1041,22 @@ struct KindBadge: View {
         }
     }
 
+    private var localizedKind: String {
+        switch kind.lowercased() {
+        case "app": return "应用"
+        case Self.setting: return "设置"
+        case "file": return "文件"
+        case "folder": return "文件夹"
+        case "clipboard": return "剪贴板"
+        case "image": return "图片"
+        case "process": return "进程"
+        case "action": return "动作"
+        default: return kind.capitalized
+        }
+    }
+
     var body: some View {
-        Text(kind.capitalized)
+        Text(localizedKind)
             .font(themeStore.uiFont(size: CGFloat(themeStore.settings.fontSize - 3), weight: .medium))
             .foregroundStyle(foreground)
             .padding(.horizontal, 6)
