@@ -1,5 +1,7 @@
 # look
 
+> **中文定制版说明（`baimochen/look` / 分支：`main`）**：本 Fork 在上游 `0.7.6` 基础上完成了全量简体中文汉化、默认开启中文应用名搜索、去掉默认提示语、修复中文输入法组合期重影与吞字问题、放大搜索框，并适配了 GitHub Actions 交叉编译 `arm64` 构建流程。详见 [FORK_NOTES.zh-CN.md](FORK_NOTES.zh-CN.md)。
+
 <img src="assets/icon.png" alt="look icon" width="96" />
 
 A keyboard-first, local-first launcher for macOS, Windows, and Linux. Open apps, files, folders, clipboard history, and quick commands without leaving the keyboard.
